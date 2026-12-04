@@ -2,6 +2,7 @@
 id: 005
 title: AI coach — answers strategy questions grounded in Snapo's ranges, with evals
 status: draft
+risk: high      # secrets (API key), rate limiting, answers must stay server-side
 owner: Yann
 branch: feat/ai-coach
 ---
