@@ -53,11 +53,26 @@ test("pending-hands lookup failing → 503, no model call", async () => {
   assert.equal(d.modelCalls, 0);
 });
 
-test("happy path → 200 with the answer; pending hands are passed to the coach", async () => {
-  let seenPending: unknown;
-  const d = deps({ pendingHands: async (u) => { seenPending = u; return [{ hand_notation: "A5s", hero_position: "UTG", stack_bb: 50 }]; } });
-  const res = await handleCoachRequest("Bearer good", { question: "A5s UTG?" }, d);
+test("happy path → 200 with the answer", async () => {
+  const res = await handleCoachRequest("Bearer good", { question: "A5s UTG?" }, deps());
   assert.equal(res.status, 200);
   assert.equal(res.body.answer, "Action: open\nIn range.");
-  assert.equal(seenPending, "user-1");
+});
+
+test("pending hands reach the coach: a hand on screen is locked", async () => {
+  const sent: string[] = [];
+  let turn = 0;
+  const d = deps({
+    pendingHands: async () => [{ hand_notation: "A5s", hero_position: "UTG", stack_bb: 50 }],
+    callModel: async (req) => {
+      sent.push(JSON.stringify(req.messages));
+      return turn++ === 0
+        ? { content: [{ type: "tool_use" as const, id: "t1", name: "lookup_range_decision", input: { hand: "A5s", hero_position: "UTG", stack_bb: 50 } }], stop_reason: "tool_use" }
+        : { content: [{ type: "text" as const, text: "Answer this hand first: then ask me again." }], stop_reason: "end_turn" };
+    },
+  });
+  const res = await handleCoachRequest("Bearer good", { question: "A5s UTG?" }, d);
+  assert.equal(res.status, 200);
+  assert.match(sent[1], /locked/);
+  assert.doesNotMatch(sent[1], /\\"action\\"/);
 });

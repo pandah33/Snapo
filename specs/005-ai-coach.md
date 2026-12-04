@@ -73,13 +73,17 @@ Two kinds of grounding, because the data has two shapes:
 - AC1 deterministic part: a unit test checks that the lookup returns the graded action for all
   4,225 spots. The model part (does the reply follow the lookup?) is the eval suite
   `evals/coach/decisions.eval.json` (70 cases, stratified by spot type, position and action).
-- **No eval has run yet**: there is no API key in this environment, so all 77 coach cases are
+- **No eval has run yet**: there is no API key in this environment, so all 78 coach cases are
   reported as skipped. The thresholds (95% decisions, 100% behaviour) are provisional until the
   first run with a key.
 - AC5: unit tests on the core (locked hands never reach the model) and on the request handler
-  (`coach-handler.ts`, dependencies injected): pending hands are passed through; a failed lookup
-  returns 503. The Supabase query itself (unanswered preflop hands dealt in the last 24 hours, max
-  100) is verified by reading only.
+  (`coach-handler.ts`, dependencies injected): a hand returned by the pending lookup is locked end to
+  end (tool result says locked, no action reaches the model); a failed lookup returns 503. The Supabase
+  query (the 200 most recent unanswered preflop hands, newest first, no time bound so waiting can't
+  unlock answers) is verified by reading only. While a hand is pending, the range-table doc is kept
+  out of the model's context.
+- Round-2 fixes (ordered query, no time bound, range tables withheld, stronger test, 78 cases) were
+  applied after the last judge round and verified by the builder with `npm test`.
 - AC6: the handler refuses (429) when the limit says no or the check fails, with no model call
   (unit-tested). The code judge found that `check_rate_limit` restarted windows longer than an hour
   every hour (20/day was really 20/hour), and that cleanup deleted counters idle for an hour.
@@ -95,5 +99,8 @@ Two kinds of grounding, because the data has two shapes:
 - Owner: add `ANTHROPIC_API_KEY` as a repository secret (CI evals) and as an Edge Function secret.
 - Run the evals once with a key, then set the thresholds from that run.
 - A Deno test harness for Edge Functions (would cover the Supabase queries themselves).
+- `check_rate_limit` is executable by anyone (pre-existing): someone who knows a user's id could use
+  up their coach questions. Restrict EXECUTE to the service role in a later spec.
+- No eval covers a locked hand (the model could still be asked to guess); add one.
 - Daily windows are UTC days, not the user's local midnight like the hand limits.
 - `docs/poker/` strategy docs mention tournament buy-in amounts; consider rewording the public docs.

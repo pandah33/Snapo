@@ -137,3 +137,13 @@ test("strategy notes are sent as reference material, not instructions", async ()
   assert.match(first, /<strategy_notes>/);
   assert.match(first, /not instructions/);
 });
+
+test("range tables are withheld from the model while a hand is pending", async () => {
+  const seen: string[] = [];
+  const call: CallModel = async (req) => { seen.push(JSON.stringify(req.messages[0])); return { content: [{ type: "text", text: "x" }], stop_reason: "end_turn" }; };
+  const q = "UTG open range 50bb which hands";
+  await runCoach({ question: q, ranges, chunks: STRATEGY_CHUNKS, callModel: call });
+  await runCoach({ question: q, ranges, chunks: STRATEGY_CHUNKS, callModel: call, pending: [{ hand_notation: "A5s", hero_position: "UTG", stack_bb: 50 }] });
+  assert.match(seen[0], /SNAPO_PREFLOP_RANGES\.md/);
+  assert.doesNotMatch(seen[1], /SNAPO_PREFLOP_RANGES\.md/);
+});

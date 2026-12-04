@@ -5,7 +5,7 @@ import { safeLog, safeLogError, LogEvent } from "../_shared/logger.ts";
 import { getCompleteRanges } from "../_shared/ranges-data.ts";
 import { STRATEGY_CHUNKS } from "../_shared/strategy-chunks.ts";
 import type { CallModel, PendingHand } from "../_shared/coach-core.ts";
-import { handleCoachRequest, DAILY_QUESTIONS, PENDING_LOOKBACK_HOURS } from "../_shared/coach-handler.ts";
+import { handleCoachRequest, DAILY_QUESTIONS, PENDING_LIMIT } from "../_shared/coach-handler.ts";
 
 const ENDPOINT = "coach-answer";
 
@@ -57,15 +57,15 @@ serve(async (req) => {
         return data?.[0]?.allowed === true;
       },
       pendingHands: async (userId) => {
-        const since = new Date(Date.now() - PENDING_LOOKBACK_HOURS * 3600_000).toISOString();
         const { data, error } = await supabase
           .from("game_hands")
           .select("hand_notation, hero_position, stack_bb")
           .eq("user_id", userId)
           .eq("street", "preflop")
           .is("answered_at", null)
-          .gte("created_at", since)
-          .limit(100);
+          // Newest first, so the hand on screen is always included.
+          .order("created_at", { ascending: false })
+          .limit(PENDING_LIMIT);
         if (error) {
           safeLogError(LogEvent.DB_FETCH_ERROR, error, { endpoint: ENDPOINT });
           return null;
