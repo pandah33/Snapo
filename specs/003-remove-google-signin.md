@@ -1,7 +1,7 @@
 ---
 id: 003
 title: Remove Google sign-in, keep the email one-time code
-status: draft
+status: in-review
 owner: Yann
 branch: feat/email-only-auth
 ---
@@ -26,3 +26,10 @@ Users sign in with an email one-time code only. No Google button, no Google code
 ## Risks / trade-offs
 - Existing users who only used Google can still sign in with the same email via a code,
   since Supabase links identities by email. To confirm on a local project before merge.
+
+## Build notes
+- Code: removed the Google button, icon, handler and the "or" separator from `src/pages/Auth.tsx`.
+  `AuthContext` had no Google-specific code.
+- AC2 check: `grep -ri "provider: 'google'" src` returns nothing.
+- AC1 and AC3 (on-screen check, email code end to end) need a running Supabase project: pending
+  owner check before merge.
