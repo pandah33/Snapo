@@ -44,7 +44,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | `src/lib/serverApi.ts` | Client wrapper around Edge Functions |
 | `src/config/game.ts` | Game constants — keep in sync with Edge Functions |
 | `src/contexts/AuthContext.tsx` | Auth (email one-time code; Google sign-in to be removed, spec 003) |
-| `src/data/snapo_complete_ranges.csv` | Preflop ranges — the ground truth for answers |
+| `src/data/completeRanges.json` | Preflop ranges used for grading (audited by `scripts/audit-ranges.py`); `snapo_complete_ranges.csv` is a stale export, see spec 007 |
 | `supabase/functions/` | Edge Functions: `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `auth-rate-limit`, `delete-account`, admin resets |
 | `supabase/migrations/` | Database schema |
 | `docs/PRD.md` | Product requirements |
@@ -55,7 +55,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 
 ## Strategy questions
 For questions like "is KJs a call here?", use `docs/poker/SNAPO_RANGES_MINDSET.md` and the
-ranges CSV. Always give a clear default action — never "it depends" without a recommendation.
+ranges JSON. Always give a clear default action — never "it depends" without a recommendation.
 
 ## Environment
 Variables are listed in `.env.example`. Never commit real values or a project ID.
