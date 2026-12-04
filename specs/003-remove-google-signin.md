@@ -2,6 +2,7 @@
 id: 003
 title: Remove Google sign-in, keep the email one-time code
 status: in-review
+risk: high      # auth
 owner: Yann
 branch: feat/email-only-auth
 ---
