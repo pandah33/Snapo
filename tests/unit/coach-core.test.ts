@@ -6,6 +6,7 @@ import {
   type RangeRow, type CallModel, type ContentBlock,
 } from "../../supabase/functions/_shared/coach-core.ts";
 import { STRATEGY_CHUNKS } from "../../supabase/functions/_shared/strategy-chunks.ts";
+import { getCompleteRanges } from "../../supabase/functions/_shared/ranges-data.ts";
 
 const ranges: RangeRow[] = JSON.parse(readFileSync(new URL("../../src/data/completeRanges.json", import.meta.url), "utf8"));
 
@@ -35,6 +36,18 @@ test("lookup returns the graded action for every spot in the ranges", () => {
     checked++;
   }
   assert.equal(checked, ranges.length);
+});
+
+test("the ranges shipped to Edge Functions match completeRanges.json", () => {
+  const shipped = getCompleteRanges() as RangeRow[];
+  assert.equal(shipped.length, ranges.length);
+  const key = (r: RangeRow) => [r.spot_type, r.hand_notation, r.hero_position, r.villain_position || "", Number(r.stack_bb)].join("|");
+  const graded = new Map(ranges.map((r) => [key(r), r.correct_action]));
+  for (const r of shipped) assert.equal(r.correct_action, graded.get(key(r)), key(r));
+});
+
+test("strategy notes contain no instructions aimed at an AI assistant", () => {
+  for (const c of STRATEGY_CHUNKS) assert.doesNotMatch(c.source + " " + c.text, /you are claude|system note/i, c.source);
 });
 
 test("lookup refuses what the ranges don't cover", () => {

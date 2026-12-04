@@ -65,7 +65,9 @@ Two kinds of grounding, because the data has two shapes:
   "equals the CSV action" is therefore met as "equals the action the trainer grades with". See spec 007.
 - The coach returns the action from the lookup only; it does not reuse the `explanation` field
   (stale on those 124 spots). The "why" comes from strategy notes retrieved from `docs/poker/`.
-- Strategy notes drop every line about money or stakes; a unit test enforces it.
+- Strategy notes drop every line about money or stakes, and doc sections written as instructions to an
+  AI assistant; unit tests enforce both. A unit test also checks that the ranges shipped to Edge
+  Functions (`ranges-data.ts`) give the same action as `completeRanges.json` on every spot.
 - Owner defaults applied: answers on `claude-haiku-5-5`, eval judge on `claude-sonnet-5-5`;
   "Ask the coach" on the feedback screen, pre-filled with the hand; 20 questions per user per day.
 - AC1 deterministic part: a unit test checks that the lookup returns the graded action for all

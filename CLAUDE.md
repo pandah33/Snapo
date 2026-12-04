@@ -47,7 +47,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | `src/lib/serverApi.ts` | Client wrapper around Edge Functions |
 | `src/config/game.ts` | Game constants — keep in sync with Edge Functions |
 | `src/contexts/AuthContext.tsx`, `src/pages/Auth.tsx` | Auth (email one-time code only) |
-| `src/data/snapo_complete_ranges.csv` | Preflop ranges — the ground truth for answers |
+| `src/data/completeRanges.json` | Preflop ranges used for grading and by the coach (audited by `scripts/audit-ranges.py`; copied into `supabase/functions/_shared/ranges-data.ts`). `snapo_complete_ranges.csv` is a stale export, see spec 007 |
 | `supabase/functions/_shared/coach-core.ts` | AI coach: exact range lookup tool, strategy retrieval, model loop |
 | `supabase/functions/` | Edge Functions: `coach-answer`, `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `auth-rate-limit`, `delete-account`, admin resets |
 | `supabase/migrations/` | Database schema |
@@ -59,7 +59,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 
 ## Strategy questions
 For questions like "is KJs a call here?", use `docs/poker/SNAPO_RANGES_MINDSET.md` and the
-ranges CSV. Always give a clear default action — never "it depends" without a recommendation.
+ranges JSON. Always give a clear default action — never "it depends" without a recommendation.
 
 ## Models
 Model ceiling: opus (see the harness `rules/50-model-routing.md`). Coach answers: `claude-haiku-5-5`

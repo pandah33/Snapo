@@ -13,6 +13,8 @@ const DOCS = [
 ];
 const MONEY = /€|\$|\bstakes?\b|buy-?ins?\b|bankroll|\brake\b|real money|cash out/i;
 const MAX = 1200;
+// Sections that are instructions to an AI assistant, not strategy content.
+const SKIP_SECTION = /system note|you are claude/i;
 
 export function chunkMarkdown(name, md) {
   const out = [];
@@ -21,7 +23,7 @@ export function chunkMarkdown(name, md) {
   const flush = () => {
     const text = buf.join("\n").trim();
     buf = [];
-    if (text.length < 40) return;
+    if (text.length < 40 || SKIP_SECTION.test(title) || /^you are claude/i.test(text)) return;
     for (let i = 0; i < text.length; i += MAX) out.push({ source: `${name}#${title}`, text: text.slice(i, i + MAX) });
   };
   for (const line of md.split("\n")) {

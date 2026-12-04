@@ -9,7 +9,8 @@ of any session that changed a decision, the state or the plan. Newest first.
 - **In progress:** specs 001–003 and 005 (AI coach) in review; 006 and 007 drafted.
 - **Next:**
   1. Put the app back online (owner approval needed for each infrastructure step).
-  2. First coach eval run with an API key; set thresholds from it.
+  2. First coach eval run with an API key; set thresholds from it. Until then CI is green with all
+     77 coach cases skipped: that is not evidence of accuracy.
 
 ## Decisions
 | Date | Decision | Why |
