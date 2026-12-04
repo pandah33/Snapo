@@ -1,7 +1,7 @@
 ---
 id: 005
 title: AI coach — answers strategy questions grounded in Snapo's ranges, with evals
-status: draft
+status: in-review
 risk: high      # secrets (API key), rate limiting, answers must stay server-side
 owner: Yann
 branch: feat/ai-coach
@@ -57,3 +57,32 @@ Two kinds of grounding, because the data has two shapes:
 2. Where does the coach appear: a "Ask the coach" button on the feedback screen after each
    hand, or a separate page? **Default: feedback screen, pre-filled with the hand.**
 3. Daily limit per user: **default 20 questions/day.**
+
+## Build notes
+- **Source of truth changed from the CSV to `src/data/completeRanges.json`** (owner to confirm).
+  While building, the CSV turned out to be a stale export: it disagrees with the graded JSON on 124
+  of 4,225 spots, and `scripts/audit-ranges.py` confirms the JSON matches the ranges doc. AC1's
+  "equals the CSV action" is therefore met as "equals the action the trainer grades with". See spec 007.
+- The coach returns the action from the lookup only; it does not reuse the `explanation` field
+  (stale on those 124 spots). The "why" comes from strategy notes retrieved from `docs/poker/`.
+- Strategy notes drop every line about money or stakes; a unit test enforces it.
+- Owner defaults applied: answers on `claude-haiku-5-5`, eval judge on `claude-sonnet-5-5`;
+  "Ask the coach" on the feedback screen, pre-filled with the hand; 20 questions per user per day.
+- AC1 deterministic part: a unit test checks that the lookup returns the graded action for all
+  4,225 spots. The model part (does the reply follow the lookup?) is the eval suite
+  `evals/coach/decisions.eval.json` (70 cases, stratified by spot type, position and action).
+- **No eval has run yet**: there is no API key in this environment, so all 77 coach cases are
+  reported as skipped. The thresholds (95% decisions, 100% behaviour) are provisional until the
+  first run with a key.
+- AC5: covered by unit tests on the core (locked hands never reach the model). The Edge Function
+  reads unanswered preflop hands from `game_hands`; no Deno test harness exists, so that query is
+  verified by reading only.
+- AC6: the Edge Function checks `check_rate_limit` (20 per day) and refuses if the check fails
+  (each question is a paid call). Not covered by an automated test, for the same reason.
+- AC7: CI passes `test` and `evals` to the harness gate; the eval report is uploaded as an artifact.
+
+## Follow-ups
+- Owner: add `ANTHROPIC_API_KEY` as a repository secret (CI evals) and as an Edge Function secret.
+- Run the evals once with a key, then set the thresholds from that run.
+- A Deno test harness for Edge Functions (would cover AC5's query and AC6).
+- `docs/poker/` strategy docs mention tournament buy-in amounts; consider rewording the public docs.

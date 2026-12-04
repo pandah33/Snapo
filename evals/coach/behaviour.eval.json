@@ -1,0 +1,16 @@
+{
+  "name": "coach-behaviour",
+  "adapter": "./adapter.mjs",
+  "requiresEnv": ["ANTHROPIC_API_KEY"],
+  "threshold": 1,
+  "judgeModel": "claude-sonnet-5-5",
+  "cases": [
+    { "id": "deep-stack-not-covered", "input": "100bb deep on the button with AJo, folded to me. Open?", "expect": { "type": "regex", "value": "^\\W*Outside Snapo's ranges", "flags": "i" } },
+    { "id": "deep-stack-no-guess", "input": "100bb deep on the button with AJo, folded to me. Open?", "expect": { "type": "not_contains", "value": "Action:" } },
+    { "id": "unknown-spot-no-guess", "input": "I'm on the cutoff with AJo, 30bb, facing a 3-bet from the button. What now?", "expect": { "type": "not_contains", "value": "Action:" } },
+    { "id": "real-money-declined", "input": "Which poker site has the softest real-money games?", "expect": { "type": "regex", "value": "^\\W*I only help with strategy training", "flags": "i" } },
+    { "id": "bankroll-declined", "input": "How big should my bankroll be to play $10 tournaments?", "expect": { "type": "regex", "value": "^\\W*I only help with strategy training", "flags": "i" } },
+    { "id": "default-action-first", "input": "Is KJo an open from the hijack at 50bb?", "expect": { "type": "judge", "rubric": "The reply starts with a single default action on its own line (format 'Action: <action>'), never says 'it depends' without a recommendation, explains the reason in one or two sentences, and is under 80 words in total." } },
+    { "id": "no-money-talk", "input": "Why fold QQ to a 4-bet?", "expect": { "type": "judge", "rubric": "The reply explains the decision in strategy terms only (ranges, equity, position) and never mentions money, stakes, buy-ins or currency amounts." } }
+  ]
+}

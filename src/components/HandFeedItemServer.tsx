@@ -64,6 +64,20 @@ const HandState = {
 
 type HandStateType = typeof HandState[keyof typeof HandState];
 
+const POSITION_NAMES: Record<string, string> = {
+  UTG: 'UTG', HJ: 'the hijack', CO: 'the cutoff', BTN: 'the button', SB: 'the small blind', BB: 'the big blind',
+};
+
+/** Pre-filled coach question for a hand that has just been answered. */
+function coachQuestionFor(spot: ServerSpot): string {
+  const pos = POSITION_NAMES[spot.heroPos] ?? spot.heroPos;
+  if (spot.villainPos) {
+    const villain = POSITION_NAMES[spot.villainPos] ?? spot.villainPos;
+    return `${villain} opens and I'm on ${pos} with ${spot.handNotation} at ${spot.stackBb}bb. Why is that the right play?`;
+  }
+  return `Folded to me on ${pos} with ${spot.handNotation} at ${spot.stackBb}bb. Why is that the right play?`;
+}
+
 interface HandFeedItemServerProps {
   spot: ServerSpot;
   index: number;
@@ -392,6 +406,7 @@ const HandFeedItemServerComponent = forwardRef<HTMLDivElement, HandFeedItemServe
               explanation={displayExplanation}
               detailedExplanation={localDetailedExplanation}
               onNextHand={handleAdvance}
+              coachQuestion={coachQuestionFor(spot)}
             />
           ) : null}
         </div>

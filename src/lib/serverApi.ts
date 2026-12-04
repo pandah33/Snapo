@@ -113,6 +113,20 @@ export async function checkAuthRateLimit(
 }
 
 /**
+ * Ask the AI coach a strategy question. Answers are grounded in Snapo's ranges server-side.
+ */
+export async function askCoach(question: string): Promise<{ answer: string; sources: string[] } | { error: string }> {
+  try {
+    const { data, error } = await supabase.functions.invoke('coach-answer', { body: { question } });
+    if (error) return { error: 'The coach is unavailable right now.' };
+    if (data?.error) return { error: String(data.error) };
+    return { answer: String(data.answer ?? ''), sources: Array.isArray(data.sources) ? data.sources : [] };
+  } catch {
+    return { error: 'Network error' };
+  }
+}
+
+/**
  * Get user's daily progress
  *
  * CRITICAL: This function reads from profiles.hands_today which is maintained
