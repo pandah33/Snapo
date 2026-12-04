@@ -1,0 +1,45 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Supabase local files
+supabase/.branches/
+supabase/.temp/
+
+# One-off SQL scripts
+check_and_create_profile.sql
+create_missing_profiles.sql
+
+# Notes/scratch folders
+/Poker/
+
+# Archived migrations (already applied to prod)
+supabase/migrations_archive/

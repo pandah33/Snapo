@@ -1,0 +1,152 @@
+SNAPO — TERMS & CONDITIONS
+Soft Launch / Early Access
+
+Effective Date: January 14, 2026
+Version: Alpha / Soft Launch
+
+Welcome to Snapo, a poker training application currently in early access.
+
+By creating an account or using the Snapo application ("Snapo", "the App"), you agree to these Terms & Conditions ("Terms").
+If you do not agree, please do not use the App.
+
+WHAT SNAPO IS
+
+Snapo is a poker training tool focused on preflop decision-making.
+
+It is designed for:
+
+Off-table practice
+
+Learning through repetition
+
+Reducing common, high-impact mistakes
+
+Snapo is not:
+
+A gambling platform
+
+A real-money poker service
+
+A real-time decision aid
+
+A solver or coaching service
+
+A guarantee of results or winnings
+
+NO REAL-TIME USE / NO LIVE PLAY ASSISTANCE
+
+Snapo is for off-table training only.
+
+You agree not to use Snapo:
+
+During live or online poker games
+
+While seated in an active hand
+
+As real-time or "second screen" decision support
+
+Snapo must only be used before or after poker sessions, never during active play.
+
+Violation of this rule may result in suspension or termination of access.
+
+EDUCATIONAL USE ONLY
+
+All content in Snapo is provided for educational purposes only.
+
+Poker involves variance, incomplete information, and situational complexity.
+Snapo intentionally simplifies decisions and does not cover all scenarios.
+
+Using Snapo does not guarantee:
+
+Improved results
+
+Profit
+
+Winning poker outcomes
+
+You remain fully responsible for your decisions in real games.
+
+EARLY ACCESS DISCLAIMER
+
+Snapo is in early development.
+
+During the soft launch:
+
+Features may change or break
+
+Data (including streaks, XP, or progress) may be reset
+
+Downtime and bugs are expected
+
+By using Snapo, you accept these limitations.
+
+ELIGIBILITY & ACCOUNTS
+
+You must be at least 18 years old to use Snapo.
+
+You are responsible for:
+
+Your account credentials
+
+All activity under your account
+
+Account sharing and abuse of the system are not allowed.
+
+DATA & PRIVACY
+
+Snapo collects limited personal and usage data necessary to operate the App.
+
+Details about how data is collected and used are described in the Snapo Privacy Policy, which forms part of these Terms.
+
+FAIR USE
+
+You agree not to:
+
+Use bots, automation, or scripts
+
+Exploit bugs intentionally
+
+Manipulate limits, streaks, or progression
+
+Reverse-engineer or scrape the App
+
+If you find a bug, please report it instead of abusing it.
+
+CHANGES OR SHUTDOWN
+
+We may:
+
+Modify or remove features
+
+Pause or shut down the App
+
+Reset data if necessary
+
+There are no paid features during the soft launch.
+
+NO LIABILITY
+
+Snapo is provided "as is".
+
+We are not responsible for:
+
+Your poker results
+
+Financial or emotional losses
+
+Decisions made in real games
+
+You use Snapo at your own discretion and risk.
+
+GOVERNING LAW
+
+These Terms are governed by the laws of Spain and applicable EU law.
+
+CONTACT
+
+For issues, feedback, or questions, contact us through the in-app feedback channel or the contact method provided during the soft launch.
+
+Final note:
+Snapo exists to build discipline, not to play for you.
+
+One hand. One rule. No excuses.

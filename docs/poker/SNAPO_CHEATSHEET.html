@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapo Ranges - Cheat Sheet</title>
+<style>
+  :root {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --card: #0f3460;
+    --accent: #e94560;
+    --green: #00b894;
+    --yellow: #fdcb6e;
+    --blue: #74b9ff;
+    --purple: #a29bfe;
+    --orange: #e17055;
+    --text: #dfe6e9;
+    --text-dim: #b2bec3;
+    --border: #2d3436;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--surface), var(--card));
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  header .subtitle {
+    color: var(--text-dim);
+    font-size: 11px;
+  }
+
+  nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    transition: all 0.2s;
+  }
+
+  nav button:hover, nav button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .stack-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 56px;
+    z-index: 99;
+  }
+
+  .stack-toggle button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.2s;
+  }
+
+  .stack-toggle button:hover { border-color: var(--accent); }
+  .stack-toggle button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  main { padding: 16px; max-width: 1200px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  h2 {
+    color: var(--accent);
+    font-size: 16px;
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+
+  h2:first-child { margin-top: 0; }
+
+  h3 {
+    color: var(--blue);
+    font-size: 13px;
+    margin: 14px 0 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+
+  th {
+    background: var(--card);
+    color: var(--blue);
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  td:first-child {
+    font-weight: bold;
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+
+  tr:hover td { background: rgba(233, 69, 96, 0.08); }
+
+  .pos { font-weight: bold; }
+  .pos-utg { color: var(--orange); }
+  .pos-hj { color: var(--yellow); }
+  .pos-co { color: var(--green); }
+  .pos-btn { color: var(--blue); }
+  .pos-sb { color: var(--purple); }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 1px;
+  }
+
+  .tag-4bet { background: #d63031; color: white; }
+  .tag-call { background: #00b894; color: white; }
+  .tag-fold { background: #636e72; color: white; }
+  .tag-jam { background: #d63031; color: white; }
+  .tag-open { background: #0984e3; color: white; }
+  .tag-3bet { background: #e17055; color: white; }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .decision-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .decision-card h4 {
+    color: var(--yellow);
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .decision-card .line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    font-size: 12px;
+  }
+
+  .sizing-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .sizing-box .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .sizing-box .row:last-child { border: none; }
+  .sizing-box .label { color: var(--text-dim); }
+  .sizing-box .value { color: var(--green); font-weight: bold; }
+
+  .quick-ref {
+    background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(116, 185, 255, 0.1));
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .quick-ref h4 {
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quick-ref ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .quick-ref li {
+    padding: 3px 0;
+    color: var(--text-dim);
+  }
+
+  .quick-ref li strong { color: var(--text); }
+
+  .empty { color: var(--text-dim); font-style: italic; }
+
+  @media (max-width: 768px) {
+    header { flex-direction: column; gap: 8px; }
+    nav { justify-content: center; }
+    .decision-grid { grid-template-columns: 1fr; }
+    table { font-size: 11px; }
+    th, td { padding: 4px 6px; }
+  }
+
+  @media print {
+    body { background: white; color: black; font-size: 10px; }
+    header { position: static; background: white; border-bottom: 2px solid black; }
+    .stack-toggle { position: static; }
+    nav button, .stack-toggle button { border: 1px solid #ccc; background: white; color: black; }
+    .section { display: block !important; page-break-inside: avoid; }
+    td { background: white; }
+    th { background: #eee; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>SNAPO RANGES</h1>
+    <div class="subtitle">MTT 6-max &bull; Tighter than GTO &bull; No mixing</div>
+  </div>
+  <nav>
+    <button class="active" onclick="showSection('open')">OPEN (RFI)</button>
+    <button onclick="showSection('call')">CALL vs OPEN</button>
+    <button onclick="showSection('3bet')">3-BET</button>
+    <button onclick="showSection('facing3bet')">vs 3-BET</button>
+    <button onclick="showSection('quick')">QUICK REF</button>
+  </nav>
+</header>
+
+<div class="stack-toggle">
+  <button class="active" onclick="setStack('deep')">50bb+ Deep</button>
+  <button onclick="setStack('medium')">25-50bb Medium</button>
+  <button onclick="setStack('short')">&lt;15bb Short</button>
+</div>
+
+<main>
+
+<!-- ===================== OPEN (RFI) ===================== -->
+<div id="open" class="section active">
+
+  <div class="stack-content deep active">
+    <h2>OPEN RAISE - First In (50bb+)</h2>
+    <div class="sizing-box">
+      <div class="row"><span class="label">Sizing</span><span class="value">2bb (all positions) &bull; SB vs BB: 3.5bb</span></div>
+    </div>
+    <table>
+      <tr><th>Pos</th><th>Pairs</th><th>Ax Suited</th><th>Ax Off</th><th>Kx Suited</th><th>Broadway S</th><th>Broadway O</th><th>SC / Gappers</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>22+</td><td>A2s-A5s, AJs+</td><td>AQo+</td><td class="empty">-</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>22+</td><td>A2s-A5s, ATs+</td><td>ATo+</td><td class="empty">-</td><td>KQs QJs JTs</td><td>KQo</td><td class="empty">-</td></tr>
+      <tr><td class="pos-co">CO</td><td>22+</td><td>A2s+</td><td>A8o+</td><td>K9s+</td><td>KTs+ QTs+ JTs</td><td>KJo+</td><td>76s+</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>22+</td><td>A2s+</td><td>A2o+</td><td>K2s+</td><td>Q6s+ J7s+</td><td>KTo+ QTo+ JTo</td><td>65s+ 97s+</td></tr>
+      <tr><td class="pos-sb">SB</td><td>22+</td><td>A2s+</td><td>A9o+</td><td>K8s+</td><td>Q9s+ JTs</td><td>KQo</td><td>76s+ J9s</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content medium">
+    <h2>OPEN RAISE - First In (25-50bb)</h2>
+    <div class="sizing-box">
+      <div class="row"><span class="label">Sizing</span><span class="value">2bb &bull; SB vs BB: 3bb</span></div>
+    </div>
+    <table>
+      <tr><th>Pos</th><th>Pairs</th><th>Ax Suited</th><th>Ax Off</th><th>Kx Suited</th><th>Broadway S</th><th>Broadway O</th><th>SC / Gappers</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>88+</td><td>AQs+</td><td>AQo+</td><td class="empty">-</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>77+</td><td>AJs+</td><td>ATo+</td><td class="empty">-</td><td>KQs QJs JTs</td><td>KQo</td><td class="empty">-</td></tr>
+      <tr><td class="pos-co">CO</td><td>66+</td><td>ATs+</td><td>A8o+</td><td>K9s+</td><td>KTs+ QTs+ JTs</td><td>KJo+</td><td>87s+</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>22+</td><td>A2s+</td><td>A2o+</td><td>K2s+</td><td>Q6s+ J7s+</td><td>KTo+ QTo+ JTo</td><td>65s+ 97s+</td></tr>
+      <tr><td class="pos-sb">SB</td><td>22+</td><td>A2s+</td><td>A9o+</td><td>K8s+</td><td>Q9s+ JTs</td><td>KQo</td><td>87s+ J9s</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content short">
+    <h2>SHOVE RANGES - First In (&lt;15bb)</h2>
+    <div class="sizing-box">
+      <div class="row"><span class="label">Action</span><span class="value">ALL-IN or FOLD (no minraise)</span></div>
+    </div>
+    <table>
+      <tr><th>Pos</th><th>Pairs</th><th>Ax Suited</th><th>Ax Off</th><th>Kx Suited</th><th>Kx Off</th><th>Broadway S</th><th>Broadway O</th><th>SC</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>88+</td><td>AQs+</td><td>AKo</td><td class="empty">-</td><td class="empty">-</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>77+</td><td>AJs+</td><td>AQo+</td><td class="empty">-</td><td class="empty">-</td><td>KQs</td><td>KQo</td><td class="empty">-</td></tr>
+      <tr><td class="pos-co">CO</td><td>55+</td><td>ATs+</td><td>AJo+</td><td>KTs+</td><td class="empty">-</td><td>QJs JTs</td><td>KQo</td><td class="empty">-</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>22+</td><td>A2s+</td><td>A9o+</td><td>K8s+</td><td>KTo+</td><td>all</td><td>KJo+ QJo</td><td>87s+</td></tr>
+      <tr><td class="pos-sb">SB</td><td>22+</td><td>A2s+</td><td>A8o+</td><td>K2s+</td><td>K9o+</td><td>all</td><td>KTo+ QTo+ JTo</td><td>76s+</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ===================== CALL vs OPEN ===================== -->
+<div id="call" class="section">
+
+  <div class="stack-content deep active">
+    <h2>CALL vs OPEN (50bb+)</h2>
+    <table>
+      <tr><th>You</th><th>vs Open</th><th>Pairs</th><th>Broadway S</th><th>Broadway O</th><th>SC / Gappers</th><th>Ax Suited</th><th>Ax Off</th></tr>
+      <tr><td class="pos-hj">HJ</td><td>UTG</td><td>88-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-co">CO</td><td>UTG</td><td>77-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>UTG</td><td>22-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-co">CO</td><td>HJ</td><td>77-99</td><td>KQs QJs</td><td class="empty">-</td><td>JTs</td><td>AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>HJ</td><td>22-99</td><td>KQs QJs</td><td class="empty">-</td><td>JTs T9s</td><td>AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>CO</td><td>22-88</td><td>QJs JTs</td><td class="empty">-</td><td>T9s 98s</td><td class="empty">-</td><td class="empty">-</td></tr>
+      <tr><td class="pos-sb">SB</td><td>UTG</td><td>88-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-sb">SB</td><td>HJ</td><td>88-99</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-sb">SB</td><td>CO</td><td>77-99</td><td>KQs</td><td class="empty">-</td><td>JTs</td><td class="empty">-</td><td class="empty">-</td></tr>
+      <tr><td class="pos-sb">SB</td><td>BTN</td><td>66-88</td><td class="empty">-</td><td class="empty">-</td><td>JTs T9s</td><td class="empty">-</td><td class="empty">-</td></tr>
+    </table>
+
+    <h3>BB Defense (50bb+)</h3>
+    <table>
+      <tr><th>vs Open</th><th>Pairs</th><th>Broadway S</th><th>Broadway O</th><th>SC / Gappers</th><th>Ax Suited</th><th>Ax Off</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>22-TT</td><td>KQs QJs JTs</td><td>KQo</td><td>T9s 98s 87s</td><td>AQs AJs ATs</td><td>AQo</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>22-TT</td><td>KQs QJs JTs</td><td>KQo</td><td>T9s 98s 87s</td><td>AJs ATs A9s</td><td>AQo</td></tr>
+      <tr><td class="pos-co">CO</td><td>22-99</td><td>KQs QJs JTs</td><td>KQo</td><td>T9s 98s 87s 76s J9s</td><td>AJs ATs A9s A8s</td><td class="empty">-</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>22-99</td><td>KQs QJs JTs Q9s</td><td>KQo KJo QJo JTo</td><td>T9s 98s 87s 76s 65s 54s<br>J9s T8s 97s 86s 75s</td><td>ATs A9s A8s A7s A6s</td><td>AJo ATo</td></tr>
+      <tr><td class="pos-sb">SB</td><td>22-99</td><td>KQs QJs JTs Q9s</td><td>KQo KJo QJo JTo</td><td>T9s 98s 87s 76s 65s 54s<br>J9s T8s 97s 86s 75s</td><td>ATs A9s A8s A7s A6s</td><td>AJo ATo</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content medium">
+    <h2>CALL vs OPEN (25-50bb)</h2>
+    <table>
+      <tr><th>You</th><th>vs Open</th><th>Pairs</th><th>Broadway S</th><th>Broadway O</th><th>SC / Gappers</th><th>Ax Suited</th><th>Ax Off</th></tr>
+      <tr><td class="pos-hj">HJ</td><td>UTG</td><td>99-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-co">CO</td><td>UTG</td><td>88-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>UTG</td><td>77-TT</td><td>KQs</td><td class="empty">-</td><td>JTs</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-co">CO</td><td>HJ</td><td>88-99</td><td>KQs QJs</td><td class="empty">-</td><td class="empty">-</td><td>AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>HJ</td><td>77-99</td><td>KQs QJs</td><td class="empty">-</td><td>JTs</td><td>AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>CO</td><td>55-99</td><td>QJs JTs</td><td class="empty">-</td><td>T9s</td><td>ATs</td><td class="empty">-</td></tr>
+      <tr><td class="pos-sb">SB</td><td>UTG</td><td>88-TT</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AQs AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-sb">SB</td><td>HJ</td><td>77-99</td><td>KQs</td><td class="empty">-</td><td class="empty">-</td><td>AJs</td><td>AQo</td></tr>
+      <tr><td class="pos-sb">SB</td><td>CO</td><td>77-99</td><td class="empty">-</td><td class="empty">-</td><td class="empty">-</td><td class="empty">-</td><td class="empty">-</td></tr>
+      <tr><td class="pos-sb">SB</td><td>BTN</td><td>77-99</td><td class="empty">-</td><td class="empty">-</td><td class="empty">-</td><td class="empty">-</td><td class="empty">-</td></tr>
+    </table>
+
+    <h3>BB Defense (25-50bb)</h3>
+    <table>
+      <tr><th>vs Open</th><th>Pairs</th><th>Broadway S</th><th>Broadway O</th><th>SC / Gappers</th><th>Ax Suited</th><th>Ax Off</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>22-TT</td><td>KQs QJs JTs</td><td>KQo</td><td>T9s 98s</td><td>AQs AJs ATs</td><td>AQo</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>22-TT</td><td>KQs QJs JTs</td><td>KQo</td><td>T9s 98s</td><td>AJs ATs A9s</td><td>AQo</td></tr>
+      <tr><td class="pos-co">CO</td><td>22-99</td><td>KQs QJs JTs</td><td>KQo</td><td>T9s 98s 87s</td><td>AJs ATs A9s</td><td class="empty">-</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>22-99</td><td>KQs QJs JTs Q9s</td><td>KQo KJo QJo</td><td>T9s 98s 87s 76s 65s<br>J9s T8s 97s</td><td>ATs A9s A8s</td><td>AJo ATo</td></tr>
+      <tr><td class="pos-sb">SB</td><td>22-99</td><td>KQs QJs JTs Q9s</td><td>KQo KJo QJo</td><td>T9s 98s 87s 76s 65s<br>J9s T8s 97s</td><td>ATs A9s A8s</td><td>AJo ATo</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content short">
+    <h2>CALL vs OPEN (&lt;15bb)</h2>
+    <div class="quick-ref">
+      <h4>No flatting at 15bb</h4>
+      <ul>
+        <li>At 15bb, if someone opens: <strong>3-bet jam or fold</strong></li>
+        <li>SPR is too low to flat and play postflop</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== 3-BET ===================== -->
+<div id="3bet" class="section">
+
+  <div class="stack-content deep active">
+    <h2>3-BET RANGES (50bb+)</h2>
+    <table>
+      <tr><th>vs Open</th><th>Your Pos</th><th>Value</th><th>Bluffs</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>All</td><td>JJ+, AKs, AKo</td><td class="empty">-</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>CO/BTN</td><td>TT+, AKs, AKo, AQs</td><td>A5s-A2s</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>SB/BB</td><td>TT+, AKs, AKo, AQs</td><td>A5s-A2s</td></tr>
+      <tr><td class="pos-co">CO</td><td>BTN</td><td>99+, AKs/o, AQs/o, AJs, ATs, KQs</td><td>A5s-A2s, K9s, QTs</td></tr>
+      <tr><td class="pos-co">CO</td><td>SB</td><td>TT+, AKs/o, AQs/o, AJs</td><td>A5s-A4s</td></tr>
+      <tr><td class="pos-co">CO</td><td>BB</td><td>TT+, AKs/o, AQs/o, AJs</td><td>A5s-A2s</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>SB/BB</td><td>99+, AKs/o, AQs/o, AJs, ATs, KQs</td><td>A5s-A2s</td></tr>
+      <tr><td class="pos-sb">SB</td><td>BB</td><td>TT+, AKs/o, AQs, AJs, KQs</td><td>A5s-A2s, T9s, 98s</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content medium">
+    <h2>3-BET RANGES (25-50bb)</h2>
+    <table>
+      <tr><th>vs Open</th><th>Your Pos</th><th>Value</th><th>Bluffs</th></tr>
+      <tr><td class="pos-utg">UTG</td><td>All</td><td>JJ+, AKs, AKo</td><td class="empty">-</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>CO/BTN</td><td>TT+, AKs, AKo, AQs</td><td>A5s-A4s</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>SB/BB</td><td>TT+, AKs, AKo, AQs</td><td class="empty">-</td></tr>
+      <tr><td class="pos-co">CO</td><td>BTN/SB/BB</td><td>TT+, AKs/o, AQs/o, AJs, KQs</td><td>A5s-A4s</td></tr>
+      <tr><td class="pos-btn">BTN</td><td>SB/BB</td><td>TT+, AKs/o, AQs, AJs, KQs</td><td>A5s-A4s</td></tr>
+      <tr><td class="pos-sb">SB</td><td>BB</td><td>TT+, AKs/o, AQs, AJs, KQs</td><td>A5s-A4s</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content short">
+    <h2>3-BET JAM RANGES (&lt;15bb)</h2>
+    <div class="quick-ref">
+      <h4>At 15bb, 3-bet = ALL-IN</h4>
+      <ul>
+        <li>Use the same value hands as 25bb 3-bet ranges</li>
+        <li>No bluffs &mdash; fold equity is lower when jamming 15bb</li>
+        <li>If it's not good enough to jam, fold it</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== FACING 3-BET ===================== -->
+<div id="facing3bet" class="section">
+
+  <div class="stack-content deep active">
+    <h2>FACING 3-BET (50bb) &mdash; In Position</h2>
+    <table>
+      <tr><th>We opened</th><th>3-bettor</th><th class="tag-4bet" style="background:transparent;color:#e94560">4-BET</th><th class="tag-call" style="background:transparent;color:#00b894">CALL</th><th class="tag-fold" style="background:transparent;color:#636e72">FOLD</th></tr>
+      <tr><td class="pos-btn">BTN</td><td>SB / BB</td><td>QQ+, AKs, AKo</td><td>JJ TT 22-66 AQs AJs KQs</td><td>77-99 ATs- rest</td></tr>
+      <tr><td class="pos-co">CO</td><td>SB</td><td>QQ+, AKs, AKo</td><td>JJ TT AQs</td><td>99- AJs- rest</td></tr>
+      <tr><td class="pos-co">CO</td><td>BB</td><td>QQ+, AKs, AKo</td><td>JJ TT AQs</td><td>99- AJs- rest</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>SB / BB</td><td>QQ+, AKs, AKo</td><td>JJ</td><td>TT- AQs- rest</td></tr>
+      <tr><td class="pos-utg">UTG</td><td>SB / BB</td><td>QQ+, AKs, AKo</td><td>JJ</td><td>TT- AQs- rest</td></tr>
+    </table>
+
+    <h2>FACING 3-BET (50bb) &mdash; Out of Position</h2>
+    <table>
+      <tr><th>We opened</th><th>3-bettor</th><th style="color:#e94560">4-BET</th><th style="color:#00b894">CALL</th><th style="color:#636e72">FOLD</th></tr>
+      <tr><td class="pos-co">CO</td><td>BTN</td><td>QQ+, AKs, AKo</td><td>JJ AQs</td><td>TT- AJs- rest</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>CO / BTN</td><td>QQ+, AKs, AKo</td><td>JJ</td><td>TT- AQs- rest</td></tr>
+      <tr><td class="pos-utg">UTG</td><td>HJ/CO/BTN</td><td>QQ+, AKs, AKo</td><td>JJ</td><td>TT- rest</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content medium">
+    <h2>FACING 3-BET (25bb) &mdash; Shove or Fold</h2>
+    <div class="quick-ref">
+      <h4>No calling 3-bets at 25bb &mdash; SPR &lt; 1.5 postflop</h4>
+    </div>
+    <table>
+      <tr><th>We opened</th><th>vs 3-bet from</th><th style="color:#e94560">4-BET JAM</th><th style="color:#636e72">FOLD</th></tr>
+      <tr><td class="pos-btn">BTN / CO</td><td>any</td><td>JJ+, AKs, AKo</td><td>everything else</td></tr>
+      <tr><td class="pos-hj">HJ</td><td>any</td><td>JJ+, AKs, AKo</td><td>everything else</td></tr>
+      <tr><td class="pos-utg">UTG</td><td>any</td><td>QQ+, AKs, AKo</td><td>everything else</td></tr>
+    </table>
+  </div>
+
+  <div class="stack-content short">
+    <h2>FACING 3-BET (&lt;15bb)</h2>
+    <div class="quick-ref">
+      <h4>You shouldn't be open-raising at 15bb</h4>
+      <ul>
+        <li>At 15bb you're already shoving first in</li>
+        <li>If you shoved and got called, it's already all-in</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== QUICK REFERENCE ===================== -->
+<div id="quick" class="section">
+
+  <div class="stack-content deep active">
+    <h2>KEY HAND DECISION TREES (50bb)</h2>
+    <div class="decision-grid">
+      <div class="decision-card">
+        <h4>JJ</h4>
+        <div class="line"><span class="tag tag-3bet">3BET</span> vs CO / BTN / SB opens</div>
+        <div class="line"><span class="tag tag-call">CALL</span> vs UTG / HJ opens</div>
+        <div class="line">Facing 3-bet: <span class="tag tag-call">CALL</span> always (never 4bet, never fold)</div>
+      </div>
+      <div class="decision-card">
+        <h4>TT</h4>
+        <div class="line"><span class="tag tag-3bet">3BET</span> vs CO / BTN / SB opens</div>
+        <div class="line"><span class="tag tag-call">CALL</span> vs UTG / HJ opens</div>
+        <div class="line">Facing 3-bet IP: <span class="tag tag-call">CALL</span> (BTN/CO only)</div>
+        <div class="line">Facing 3-bet OOP: <span class="tag tag-fold">FOLD</span></div>
+      </div>
+      <div class="decision-card">
+        <h4>77-99</h4>
+        <div class="line">Facing 3-bet: <span class="tag tag-fold">FOLD</span> always</div>
+        <div class="line">Awkward zone: too weak for value, too strong to feel good folding</div>
+        <div class="line">No clear postflop plan &mdash; avoid</div>
+      </div>
+      <div class="decision-card">
+        <h4>AKo</h4>
+        <div class="line"><span class="tag tag-4bet">4BET</span> always (every position, IP or OOP)</div>
+        <div class="line">Never flat AKo in 3-bet pots</div>
+        <div class="line">25bb: <span class="tag tag-jam">JAM</span></div>
+      </div>
+      <div class="decision-card">
+        <h4>AQs</h4>
+        <div class="line">vs UTG: <span class="tag tag-call">CALL</span></div>
+        <div class="line">vs HJ / CO / BTN / SB: <span class="tag tag-3bet">3BET</span></div>
+        <div class="line">Facing 3-bet IP (BTN/CO): <span class="tag tag-call">CALL</span></div>
+        <div class="line">Facing 3-bet OOP (HJ/UTG): <span class="tag tag-fold">FOLD</span></div>
+      </div>
+      <div class="decision-card">
+        <h4>AJs</h4>
+        <div class="line">vs UTG / HJ: <span class="tag tag-call">CALL</span></div>
+        <div class="line">vs CO: <span class="tag tag-3bet">3BET</span> from BTN, <span class="tag tag-call">CALL</span> from blinds</div>
+        <div class="line">vs BTN / SB: <span class="tag tag-3bet">3BET</span></div>
+        <div class="line">Facing 3-bet: <span class="tag tag-call">CALL</span> BTN vs blinds only, else <span class="tag tag-fold">FOLD</span></div>
+      </div>
+      <div class="decision-card">
+        <h4>KQs</h4>
+        <div class="line">Facing 3-bet: <span class="tag tag-call">CALL</span> BTN vs blinds only</div>
+        <div class="line">Everywhere else: <span class="tag tag-fold">FOLD</span></div>
+      </div>
+      <div class="decision-card">
+        <h4>22-66 (set-mine)</h4>
+        <div class="line">Facing 3-bet BTN vs blinds (IP): <span class="tag tag-call">CALL</span></div>
+        <div class="line">Everywhere else: <span class="tag tag-fold">FOLD</span></div>
+        <div class="line">Clear plan: hit set or fold. No hero-calling.</div>
+        <div class="line">Needs 40bb+ stacks</div>
+      </div>
+    </div>
+
+    <h2>CORE RULES</h2>
+    <div class="quick-ref">
+      <ul>
+        <li><strong>Never slow-play AA/KK/QQ</strong> &mdash; always 4-bet your premiums</li>
+        <li><strong>No bluff 4-bets</strong> &mdash; opponents don't fold enough at this level</li>
+        <li><strong>IP vs OOP is everything</strong> &mdash; call wider in position</li>
+        <li><strong>KQs is the floor</strong> &mdash; below KQs = fold to 3-bet</li>
+        <li><strong>No flat-calling 3-bets at 25bb</strong> &mdash; shove or fold</li>
+        <li><strong>22-66 = set-mine vs 3-bet from BTN only</strong> &mdash; hit set or fold, no hero-calls</li>
+        <li><strong>77-99 = fold vs 3-bet</strong> &mdash; awkward middle zone, no clear plan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack-content medium">
+    <h2>KEY RULES AT 25-50bb</h2>
+    <div class="quick-ref">
+      <ul>
+        <li><strong>Tighten opens slightly</strong> from EP (cut weakest hands)</li>
+        <li><strong>3-bet ranges similar</strong> but fewer bluffs</li>
+        <li><strong>Facing 3-bet = shove or fold</strong> (no calling)</li>
+        <li><strong>JJ+, AKs, AKo = jam</strong> vs 3-bet (QQ+ from UTG)</li>
+        <li><strong>Call ranges tighter</strong> &mdash; drop smallest pairs, weakest SCs</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack-content short">
+    <h2>KEY RULES AT &lt;15bb</h2>
+    <div class="quick-ref">
+      <ul>
+        <li><strong>Shove or fold only</strong> &mdash; no minraises</li>
+        <li><strong>UTG:</strong> 88+, AQs+, AKo, KQs</li>
+        <li><strong>HJ:</strong> 77+, AJs+, AQo+, KQs/o</li>
+        <li><strong>CO:</strong> 55+, ATs+, AJo+, KTs+, QJs, JTs, KQo</li>
+        <li><strong>BTN:</strong> Very wide &mdash; 22+, A2s+, A9o+, K8s+, broadways, 87s+</li>
+        <li><strong>SB:</strong> Widest &mdash; 22+, A2s+, A8o+, K2s+, all broadways, 76s+</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  function setStack(depth) {
+    document.querySelectorAll('.stack-content').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll(`.stack-content.${depth}`).forEach(s => s.classList.add('active'));
+    document.querySelectorAll('.stack-toggle button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
