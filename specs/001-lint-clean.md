@@ -35,3 +35,6 @@ One error is a React hooks rule violation, which can cause real rendering bugs.
 - 12 other warnings are left (9 fast-refresh exports, mostly in shadcn files; 3 effect dependencies).
 - `@typescript-eslint/no-unused-vars` was already `off` before this spec; revisit separately.
 - `supabase/functions/rate-limited-example` looks unused; decide whether to delete it.
+- Two `// eslint-disable-line react-hooks/exhaustive-deps` in `src/pages/DailyTraining.tsx`
+  (lines 207 and 418) predate this spec and have no reason comment. Known exceptions to AC4;
+  document or fix them when DailyTraining is next touched.
