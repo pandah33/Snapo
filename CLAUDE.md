@@ -49,7 +49,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | `src/contexts/AuthContext.tsx`, `src/pages/Auth.tsx` | Auth (email one-time code only) |
 | `src/data/completeRanges.json` | Preflop ranges used for grading and by the coach (audited by `scripts/audit-ranges.py`; copied into `supabase/functions/_shared/ranges-data.ts`). `snapo_complete_ranges.csv` is a stale export, see spec 007 |
 | `supabase/functions/_shared/coach-core.ts` | AI coach: exact range lookup tool, strategy retrieval, model loop |
-| `supabase/functions/` | Edge Functions: `coach-answer`, `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `auth-rate-limit`, `delete-account`, admin resets |
+| `supabase/functions/` | Edge Functions: `coach-answer`, `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `delete-account`, admin resets |
 | `supabase/migrations/` | Database schema |
 | `docs/PRD.md` | Product requirements |
 | `docs/STATE_MACHINE.md` | Schema, state transitions, row-level security |

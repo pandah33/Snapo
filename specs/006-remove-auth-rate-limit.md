@@ -1,7 +1,7 @@
 ---
 id: 006
 title: Remove the unused auth-rate-limit Edge Function (account pre-registration risk)
-status: draft
+status: in-review
 risk: high      # auth
 owner: Yann
 branch: fix/remove-auth-rate-limit
@@ -41,3 +41,9 @@ Auth's built-in limits.
 ## Risks / trade-offs
 - Removing the function removes per-email rate-limit logging in `auth_events`. Supabase Auth's
   own limits and logs cover the code flow.
+
+## Build notes
+- Deleted `supabase/functions/auth-rate-limit/` and `checkAuthRateLimit` (no callers).
+- Docs updated: CLAUDE.md map, PRD (rate limiting line, function list), STATE_MACHINE (`auth_events`
+  marked as no longer written; endpoint row removed).
+- AC5 owner checklist is in the PR description.

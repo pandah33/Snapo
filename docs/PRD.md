@@ -52,7 +52,7 @@ Snapo is a poker training web app helping players improve preflop and postflop d
 ### Authentication
 - [x] Email OTP passwordless login (6-digit code)
 - [x] Session management with JWT refresh
-- [x] Rate limiting on auth endpoints
+- [x] Rate limiting on sign-in: email code requests are limited by Supabase Auth's settings
 - [x] Auto timezone sync on login
 - [x] Protected routes (redirect to `/auth` if unauthenticated)
 
@@ -113,7 +113,6 @@ Server (Supabase)
      ├─ validate-postflop-answer    → Postflop answer validation
      ├─ admin-reset-daily           → Reset daily counters
      ├─ admin-reset-streak          → Reset streak + progress
-     ├─ auth-rate-limit             → Auth rate limiting
      ├─ delete-account              → GDPR deletion
      └─ generate-explanations       → Template-based explanations
   └─ Database

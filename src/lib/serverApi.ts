@@ -85,34 +85,6 @@ export async function validateAnswer(
 }
 
 /**
- * Check auth rate limit before login/signup
- */
-export async function checkAuthRateLimit(
-  action: 'login' | 'signup',
-  email: string,
-  password: string
-): Promise<{ success: boolean; error?: string; remaining?: number; userId?: string }> {
-  try {
-    const { data, error } = await supabase.functions.invoke('auth-rate-limit', {
-      body: { action, email, password },
-    });
-
-    if (error) {
-      return { success: false, error: error.message };
-    }
-
-    if (data.error) {
-      return { success: false, error: data.error, remaining: data.remaining };
-    }
-
-    return { success: true, remaining: data.remaining, userId: data.userId };
-  } catch (err) {
-    console.error('[checkAuthRateLimit] Error:', err);
-    return { success: false, error: 'Network error' };
-  }
-}
-
-/**
  * Ask the AI coach a strategy question. Answers are grounded in Snapo's ranges server-side.
  */
 export async function askCoach(question: string): Promise<{ answer: string; sources: string[] } | { error: string }> {
