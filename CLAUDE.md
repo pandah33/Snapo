@@ -20,7 +20,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | Dev server | `npm run dev` (port 8080) | — |
 | Build | `npm run build` | yes |
 | Lint | `npm run lint` | yes |
-| Type-check | `npx tsc --noEmit -p tsconfig.app.json` | not yet — spec 002 |
+| Type-check | `npx tsc --noEmit -p tsconfig.app.json` | yes |
 | Public check | `node <harness>/scripts/check-public.mjs --all` | yes |
 | DB regression guards | `node tests/regression-guards.js` (needs a `.env` pointing to a Supabase project) | no |
 | Local Supabase | `npx supabase start` · `npx supabase db push` | — |
