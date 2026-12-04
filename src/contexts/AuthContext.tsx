@@ -39,16 +39,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(!DEV_SKIP_AUTH);
   const [error, setError] = useState<Error | null>(null);
 
-  // In dev mode, skip all auth logic
-  if (DEV_SKIP_AUTH) {
-    return (
-      <AuthContext.Provider value={{ user: MOCK_USER, session: MOCK_SESSION, loading: false, error: null, signOut: async () => {} }}>
-        {children}
-      </AuthContext.Provider>
-    );
-  }
-
   useEffect(() => {
+    // In dev mode, skip all auth logic
+    if (DEV_SKIP_AUTH) return;
+
     let mounted = true;
     let initializing = true;
     let listenerHadNonNullSession = false;
@@ -100,7 +94,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           const { error } = await supabase.auth.getUser();
 
           if (error) {
-            const msg = (error as any)?.message ?? String(error);
+            const msg = error.message ?? String(error);
             const looksLikeJwtIssue = /invalid jwt|jwt expired|expired jwt/i.test(msg);
 
             if (looksLikeJwtIssue) {
@@ -221,6 +215,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       };
     }
   }, []);
+
+  // In dev mode, skip all auth logic (after hooks, so hook order never changes)
+  if (DEV_SKIP_AUTH) {
+    return (
+      <AuthContext.Provider value={{ user: MOCK_USER, session: MOCK_SESSION, loading: false, error: null, signOut: async () => {} }}>
+        {children}
+      </AuthContext.Provider>
+    );
+  }
 
   const signOut = async () => {
     try {

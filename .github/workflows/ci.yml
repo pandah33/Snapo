@@ -11,6 +11,6 @@ jobs:
     with:
       install: npm ci
       build: npm run build
-      # lint: npm run lint                                   # enabled by spec 001
+      lint: npm run lint
       # typecheck: npx tsc --noEmit -p tsconfig.app.json     # enabled by spec 002
     secrets: inherit

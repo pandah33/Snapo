@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+
+type SupabaseClient = ReturnType<typeof createClient>;
 import { GAME_CONFIG } from "../_shared/game-config.ts";
 import { handleCorsPreflightRequest, createCorsResponse, getCorsHeaders } from "../_shared/cors.ts";
 import { safeLog, safeLogError, LogEvent } from "../_shared/logger.ts";
@@ -78,7 +80,7 @@ function generateSpot(difficultyMode: DifficultyMode = 'easy', heroPosition?: st
   };
 }
 
-async function checkRateLimit(supabase: any, identifier: string, endpoint: string): Promise<boolean> {
+async function checkRateLimit(supabase: SupabaseClient, identifier: string, endpoint: string): Promise<boolean> {
   const { data, error } = await supabase.rpc('check_rate_limit', {
     p_identifier: identifier,
     p_endpoint: endpoint,

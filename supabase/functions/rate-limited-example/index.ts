@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+type SupabaseClient = ReturnType<typeof createClient>;
 import { handleCorsPreflightRequest, createCorsResponse, getCorsHeaders } from "../_shared/cors.ts";
 import { safeLog, safeLogError, LogEvent } from "../_shared/logger.ts";
 
@@ -16,7 +18,7 @@ interface RateLimitResult {
 }
 
 async function checkRateLimit(
-  supabase: any,
+  supabase: SupabaseClient,
   identifier: string,
   endpoint: string
 ): Promise<{ allowed: boolean; currentCount: number; resetAt: Date }> {

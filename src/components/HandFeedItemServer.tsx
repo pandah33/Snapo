@@ -1,5 +1,5 @@
 import { useState, forwardRef, useEffect, useCallback, memo, useRef } from 'react';
-import { ServerSpot } from '@/lib/serverApi';
+import type { ServerSpot, ValidateResult } from '@/lib/serverApi';
 import { PokerTableServerV2 } from './PokerTableServerV2';
 import BattleText from './BattleText';
 import { FeedbackBar, type DetailedExplanation } from './FeedbackBar';
@@ -67,7 +67,7 @@ type HandStateType = typeof HandState[keyof typeof HandState];
 interface HandFeedItemServerProps {
   spot: ServerSpot;
   index: number;
-  onAnswer: (choice: string) => Promise<any>;
+  onAnswer: (choice: string) => Promise<ValidateResult>;
   /** Callback to advance to next hand. Called with current handId for stable reference. */
   onNextHand?: (currentHandId: string) => void;
   answered?: boolean;
