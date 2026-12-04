@@ -17,7 +17,7 @@ Snapo's ranges. Its accuracy is measured automatically on every PR.
 
 ## Approach
 Two kinds of grounding, because the data has two shapes:
-- **Decisions are structured** (`src/data/snapo_complete_ranges.csv`, 4,224 rows: spot type, hand,
+- **Decisions are structured** (`src/data/snapo_complete_ranges.csv`, 4,225 rows: spot type, hand,
   hero position, villain position, stack, action, explanation). The model gets a
   `lookup_range_decision` tool that does an exact lookup. No embeddings: an exact lookup can't
   retrieve the wrong row.
