@@ -97,7 +97,7 @@ const FeedbackBarComponent = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT' || target.isContentEditable)) return;
+      if (target && (['TEXTAREA', 'INPUT', 'BUTTON'].includes(target.tagName) || target.isContentEditable || target.closest('[data-coach-panel]'))) return;
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
         advance();
@@ -127,14 +127,7 @@ const FeedbackBarComponent = ({
   }, []);
 
   const [coachOpen, setCoachOpen] = useState(false);
-  const handleToggleCoach = useCallback(() => {
-    // Opening the coach pauses auto-advance, like "More Info"
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-    setCoachOpen(prev => !prev);
-  }, []);
+  const handleToggleCoach = useCallback(() => setCoachOpen(prev => !prev), []);
 
   const title = isCorrect
     ? '✅ Correct'
