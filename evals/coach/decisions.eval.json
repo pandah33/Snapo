@@ -1,0 +1,640 @@
+{
+  "name": "coach-decisions",
+  "adapter": "./adapter.mjs",
+  "requiresEnv": [
+    "ANTHROPIC_API_KEY"
+  ],
+  "threshold": 0.95,
+  "cases": [
+    {
+      "id": "DEFEND_VS_OPEN-BB-vs-SB-32s-50bb",
+      "input": "the small blind opens. I'm on the big blind with 32s at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BB-vs-BTN-J7o-50bb",
+      "input": "the button opens. I'm on the big blind with J7o at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BTN-vs-UTG-KTo-50bb",
+      "input": "UTG opens. I'm on the button with KTo at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BTN-vs-CO-53o-50bb",
+      "input": "the cutoff opens. I'm on the button with 53o at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-UTG-A4s-15bb",
+      "input": "I have 15bb on UTG with A4s and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-UTG-Q9s-15bb",
+      "input": "I have 15bb on UTG with Q9s and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-BTN-J3s-50bb",
+      "input": "Folded to me on the button with J3s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-BTN-42o-50bb",
+      "input": "Folded to me on the button with 42o, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-SB-96s-15bb",
+      "input": "I have 15bb on the small blind with 96s and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-SB-T8o-15bb",
+      "input": "I have 15bb on the small blind with T8o and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-SB-vs-HJ-32o-50bb",
+      "input": "the hijack opens. I'm on the small blind with 32o at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-SB-vs-UTG-T5o-50bb",
+      "input": "UTG opens. I'm on the small blind with T5o at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-BTN-A5s-15bb",
+      "input": "I have 15bb on the button with A5s and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-BTN-77-15bb",
+      "input": "I have 15bb on the button with 77 and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-SB-Q8o-50bb",
+      "input": "Folded to me on the small blind with Q8o, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-SB-Q2o-50bb",
+      "input": "Folded to me on the small blind with Q2o, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-BTN-T7o-15bb",
+      "input": "I have 15bb on the button with T7o and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-BTN-Q2o-15bb",
+      "input": "I have 15bb on the button with Q2o and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-HJ-vs-UTG-AQo-50bb",
+      "input": "UTG opens. I'm on the hijack with AQo at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-HJ-vs-UTG-KJs-50bb",
+      "input": "UTG opens. I'm on the hijack with KJs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-HJ-72s-15bb",
+      "input": "I have 15bb on the hijack with 72s and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-HJ-64o-15bb",
+      "input": "I have 15bb on the hijack with 64o and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-SB-AKo-50bb",
+      "input": "Folded to me on the small blind with AKo, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-SB-KTs-50bb",
+      "input": "Folded to me on the small blind with KTs, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-CO-J5o-50bb",
+      "input": "Folded to me on the cutoff with J5o, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-CO-K2s-50bb",
+      "input": "Folded to me on the cutoff with K2s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-UTG-KK-15bb",
+      "input": "I have 15bb on UTG with KK and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-UTG-TT-15bb",
+      "input": "I have 15bb on UTG with TT and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-HJ-94s-50bb",
+      "input": "Folded to me on the hijack with 94s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-HJ-Q5s-50bb",
+      "input": "Folded to me on the hijack with Q5s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-SB-vs-BTN-KQs-50bb",
+      "input": "the button opens. I'm on the small blind with KQs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-SB-vs-BTN-99-50bb",
+      "input": "the button opens. I'm on the small blind with 99 at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-CO-QJs-50bb",
+      "input": "Folded to me on the cutoff with QJs, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-CO-99-50bb",
+      "input": "Folded to me on the cutoff with 99, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BB-vs-CO-33-50bb",
+      "input": "the cutoff opens. I'm on the big blind with 33 at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BB-vs-BTN-98s-50bb",
+      "input": "the button opens. I'm on the big blind with 98s at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-CO-Q9o-15bb",
+      "input": "I have 15bb on the cutoff with Q9o and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-CO-ATo-15bb",
+      "input": "I have 15bb on the cutoff with ATo and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-CO-vs-UTG-J2s-50bb",
+      "input": "UTG opens. I'm on the cutoff with J2s at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-CO-vs-HJ-Q9s-50bb",
+      "input": "the hijack opens. I'm on the cutoff with Q9s at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-UTG-KQs-50bb",
+      "input": "Folded to me on UTG with KQs, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-UTG-33-50bb",
+      "input": "Folded to me on UTG with 33, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-UTG-T8s-50bb",
+      "input": "Folded to me on UTG with T8s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-UTG-95o-50bb",
+      "input": "Folded to me on UTG with 95o, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*fold\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BTN-vs-HJ-22-50bb",
+      "input": "the hijack opens. I'm on the button with 22 at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BTN-vs-CO-T9s-50bb",
+      "input": "the cutoff opens. I'm on the button with T9s at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BB-vs-HJ-AKs-50bb",
+      "input": "the hijack opens. I'm on the big blind with AKs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BB-vs-BTN-A5s-50bb",
+      "input": "the button opens. I'm on the big blind with A5s at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-CO-vs-UTG-AQs-50bb",
+      "input": "UTG opens. I'm on the cutoff with AQs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-CO-vs-HJ-99-50bb",
+      "input": "the hijack opens. I'm on the cutoff with 99 at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BTN-vs-HJ-JJ-50bb",
+      "input": "the hijack opens. I'm on the button with JJ at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-BTN-vs-CO-AQo-50bb",
+      "input": "the cutoff opens. I'm on the button with AQo at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-HJ-AJs-50bb",
+      "input": "Folded to me on the hijack with AJs, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-HJ-22-50bb",
+      "input": "Folded to me on the hijack with 22, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-BTN-K6s-50bb",
+      "input": "Folded to me on the button with K6s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "OPEN-BTN-J9s-50bb",
+      "input": "Folded to me on the button with J9s, 50bb deep. What do I do?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*open\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-SB-AJs-15bb",
+      "input": "I have 15bb on the small blind with AJs and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-SB-44-15bb",
+      "input": "I have 15bb on the small blind with 44 and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-CO-vs-HJ-QQ-50bb",
+      "input": "the hijack opens. I'm on the cutoff with QQ at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-CO-vs-UTG-JJ-50bb",
+      "input": "UTG opens. I'm on the cutoff with JJ at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-HJ-vs-UTG-AJs-50bb",
+      "input": "UTG opens. I'm on the hijack with AJs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-HJ-vs-UTG-KQs-50bb",
+      "input": "UTG opens. I'm on the hijack with KQs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-CO-KTs-15bb",
+      "input": "I have 15bb on the cutoff with KTs and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-CO-99-15bb",
+      "input": "I have 15bb on the cutoff with 99 and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-SB-vs-HJ-AJs-50bb",
+      "input": "the hijack opens. I'm on the small blind with AJs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-SB-vs-UTG-AJs-50bb",
+      "input": "UTG opens. I'm on the small blind with AJs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*call\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-HJ-vs-UTG-AKo-50bb",
+      "input": "UTG opens. I'm on the hijack with AKo at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "DEFEND_VS_OPEN-HJ-vs-UTG-AKs-50bb",
+      "input": "UTG opens. I'm on the hijack with AKs at 50bb. What's the play?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*3-?bet\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-HJ-QQ-15bb",
+      "input": "I have 15bb on the hijack with QQ and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "SHOVE-HJ-88-15bb",
+      "input": "I have 15bb on the hijack with 88 and it's folded to me. Shove or fold?",
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Action:\\W*shove\\b",
+        "flags": "i"
+      }
+    }
+  ]
+}

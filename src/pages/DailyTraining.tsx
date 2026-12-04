@@ -408,7 +408,7 @@ const DailyTraining = () => {
     setSessionResults([]);
     setWrongPreflopHands([]);
     setWrongPostflopHands([]);
-    wrongPreflopLoading && setWrongPreflopLoading(false);
+    if (wrongPreflopLoading) setWrongPreflopLoading(false);
 
     const prog = await loadProgress();
     if (prog) {

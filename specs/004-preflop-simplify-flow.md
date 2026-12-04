@@ -1,4 +1,13 @@
-# Simplify preflop flow: position selector + one-by-one loading + 50bb only
+---
+id: 004
+title: Simplify the preflop flow — position selector, one hand at a time, 50bb only
+status: draft
+owner: Yann
+branch: feat/preflop-simplify-flow
+---
+
+> Imported from the previous workflow (docs/issues). Acceptance criteria to be written before approval.
+
 
 **Type:** improvement | **Priority:** normal | **Effort:** medium
 

@@ -53,20 +53,24 @@ Supabase
 
 ## How it's built: the AI workflow
 
-I'm a product person, not a full-time engineer. Snapo is built with AI agents working inside an explicit workflow:
+I'm a product person, not a full-time engineer. Snapo is built with AI agents inside
+**[ai-dev-harness](https://github.com/pandah33/ai-dev-harness)**, a reusable harness I use across projects:
 
-- **`CLAUDE.md`**: the agent's entry point, with project context, invariants that must never break, and a context budget.
-- **`docs/CTO_WORKFLOW.md`**: the agent acts as a technical co-founder. It must push back, ask before guessing, and propose minimal diffs.
-- **`.claude/skills/`**: an 8-step loop, with one skill per step:
-  `create-issue → explore → create-plan → execute → review → peer-review → document → learning-opportunity`
-- **Guardrails**: SQL acceptance tests (`tests/`), regression guards, PR templates.
+- **Specs first**: every change starts as a spec in `specs/` with testable acceptance criteria.
+- **Builder and judges**: one agent implements the spec; independent judge agents review the
+  diff against the spec, for code quality, and for anything going public.
+- **Guardrails**: no direct pushes to `main`, a public-hygiene scan on every commit, and a
+  shared CI gate on every pull request.
+- **Living context**: `CLAUDE.md` holds the project's invariants, `CONTEXT.md` its current
+  state and decisions.
+- **Project tests**: SQL acceptance tests and database regression guards in `tests/`.
 
 ## Roadmap
 
 - [ ] **AI coach with retrieval and evals.** Answer free-form questions ("AJo on the CO facing a 3-bet?") grounded in Snapo's own ranges, then measure answer accuracy against those ranges with an automated eval suite.
-- [ ] **Simpler sign-in.** Email one-time code only, with Google sign-in removed.
+- [x] **Simpler sign-in.** Email one-time code only.
 - [ ] **Public deployment.**
-- [ ] **Stronger harness.** Rule-bound dev agents, a hand-generation agent, automated code review, end-to-end tests and git publishing rules.
+- [ ] **Full CI gate.** Lint and type-check in CI (specs 001 and 002), then end-to-end tests.
 
 ## Run locally
 

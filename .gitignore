@@ -1,5 +1,7 @@
 # Environment variables
 .env
+.env.*
+!.env.example
 .env.local
 .env.*.local
 .env.production
@@ -43,3 +45,6 @@ create_missing_profiles.sql
 
 # Archived migrations (already applied to prod)
 supabase/migrations_archive/
+
+# Eval reports (generated)
+evals/**/reports/

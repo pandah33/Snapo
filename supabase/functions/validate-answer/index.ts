@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { GAME_CONFIG } from "../_shared/game-config.ts";
 import { handleCorsPreflightRequest, createCorsResponse } from "../_shared/cors.ts";
 import { safeLog, safeLogError, LogEvent } from "../_shared/logger.ts";
@@ -10,7 +10,7 @@ const RATE_LIMIT = { maxRequests: 100, windowMinutes: 1 };
 
 const VALID_ACTIONS = ['open', 'fold', 'shove', 'call', '3bet'];
 
-async function checkRateLimit(supabase: any, identifier: string, endpoint: string): Promise<boolean> {
+async function checkRateLimit(supabase: SupabaseClient, identifier: string, endpoint: string): Promise<boolean> {
   const { data, error } = await supabase.rpc('check_rate_limit', {
     p_identifier: identifier,
     p_endpoint: endpoint,

@@ -85,30 +85,21 @@ export async function validateAnswer(
 }
 
 /**
- * Check auth rate limit before login/signup
+ * Ask the AI coach a strategy question. Answers are grounded in Snapo's ranges server-side.
  */
-export async function checkAuthRateLimit(
-  action: 'login' | 'signup',
-  email: string,
-  password: string
-): Promise<{ success: boolean; error?: string; remaining?: number; userId?: string }> {
+export async function askCoach(question: string): Promise<{ answer: string; sources: string[] } | { error: string }> {
   try {
-    const { data, error } = await supabase.functions.invoke('auth-rate-limit', {
-      body: { action, email, password },
-    });
-
+    const { data, error } = await supabase.functions.invoke('coach-answer', { body: { question } });
     if (error) {
-      return { success: false, error: error.message };
+      // Non-2xx responses carry the server's message (e.g. the daily limit) in the response body.
+      const context = (error as { context?: Response }).context;
+      const body = context && typeof context.json === 'function' ? await context.json().catch(() => null) : null;
+      return { error: body?.error ? String(body.error) : 'The coach is unavailable right now.' };
     }
-
-    if (data.error) {
-      return { success: false, error: data.error, remaining: data.remaining };
-    }
-
-    return { success: true, remaining: data.remaining, userId: data.userId };
-  } catch (err) {
-    console.error('[checkAuthRateLimit] Error:', err);
-    return { success: false, error: 'Network error' };
+    if (data?.error) return { error: String(data.error) };
+    return { answer: String(data.answer ?? ''), sources: Array.isArray(data.sources) ? data.sources : [] };
+  } catch {
+    return { error: 'Network error' };
   }
 }
 
