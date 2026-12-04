@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    uses: pandah33/ai-dev-harness/.github/workflows/project-gate.yml@main
+    with:
+      install: npm ci
+      build: npm run build
+      # lint: npm run lint                                   # enabled by spec 001
+      # typecheck: npx tsc --noEmit -p tsconfig.app.json     # enabled by spec 002
+    secrets: inherit
