@@ -13,4 +13,6 @@ jobs:
       build: npm run build
       lint: npm run lint
       typecheck: npx tsc --noEmit -p tsconfig.app.json
+      test: npm test
+      evals: evals            # coach suites are skipped (never passed) without ANTHROPIC_API_KEY
     secrets: inherit

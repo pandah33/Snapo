@@ -21,6 +21,9 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | Build | `npm run build` | yes |
 | Lint | `npm run lint` | yes |
 | Type-check | `npx tsc --noEmit -p tsconfig.app.json` | yes |
+| Unit tests | `npm test` (Node's built-in runner, TypeScript run directly) | yes |
+| Evals | `node <harness>/scripts/run-evals.mjs evals` (coach suites need `ANTHROPIC_API_KEY`) | yes |
+| Rebuild coach data | `node scripts/build-strategy-chunks.mjs` · `node scripts/build-coach-evals.mjs` | — |
 | Public check | `node <harness>/scripts/check-public.mjs --all` | yes |
 | DB regression guards | `node tests/regression-guards.js` (needs a `.env` pointing to a Supabase project) | no |
 | Local Supabase | `npx supabase start` · `npx supabase db push` | — |
@@ -44,8 +47,9 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | `src/lib/serverApi.ts` | Client wrapper around Edge Functions |
 | `src/config/game.ts` | Game constants — keep in sync with Edge Functions |
 | `src/contexts/AuthContext.tsx`, `src/pages/Auth.tsx` | Auth (email one-time code only) |
-| `src/data/snapo_complete_ranges.csv` | Preflop ranges — the ground truth for answers |
-| `supabase/functions/` | Edge Functions: `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `auth-rate-limit`, `delete-account`, admin resets |
+| `src/data/completeRanges.json` | Preflop ranges used for grading and by the coach (audited by `scripts/audit-ranges.py`; copied into `supabase/functions/_shared/ranges-data.ts`). `snapo_complete_ranges.csv` is a stale export, see spec 007 |
+| `supabase/functions/_shared/coach-core.ts`, `coach-handler.ts` | AI coach: exact range lookup tool, strategy retrieval, model loop; request handling (testable) |
+| `supabase/functions/` | Edge Functions: `coach-answer`, `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `auth-rate-limit`, `delete-account`, admin resets |
 | `supabase/migrations/` | Database schema |
 | `docs/PRD.md` | Product requirements |
 | `docs/STATE_MACHINE.md` | Schema, state transitions, row-level security |
@@ -55,7 +59,12 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 
 ## Strategy questions
 For questions like "is KJs a call here?", use `docs/poker/SNAPO_RANGES_MINDSET.md` and the
-ranges CSV. Always give a clear default action — never "it depends" without a recommendation.
+ranges JSON. Always give a clear default action — never "it depends" without a recommendation.
+
+## Models
+Model ceiling: opus (see the harness `rules/50-model-routing.md`). Coach answers: `claude-haiku-5-5`
+(override with `COACH_MODEL`); coach eval judge: `claude-sonnet-5-5`.
 
 ## Environment
 Variables are listed in `.env.example`. Never commit real values or a project ID.
+Edge Function secrets: `ANTHROPIC_API_KEY` (coach), optional `COACH_MODEL`.

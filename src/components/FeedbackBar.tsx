@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback, memo } from 'react';
 import { cn } from '@/lib/utils';
-import { ChevronRight, ChevronDown, ChevronUp, Lightbulb, Ruler, ArrowRightLeft } from 'lucide-react';
+import { ChevronRight, ChevronDown, ChevronUp, Lightbulb, Ruler, ArrowRightLeft, GraduationCap } from 'lucide-react';
+import { CoachPanel } from './CoachPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export interface DetailedExplanation {
@@ -24,6 +25,8 @@ interface FeedbackBarProps {
   onNextHand: () => void;
   /** Auto-advance delay in ms. Default: 1500. Consider shorter for correct, longer for incorrect. */
   autoAdvanceMs?: number;
+  /** When set, shows "Ask the coach" with this question pre-filled */
+  coachQuestion?: string;
 }
 
 const formatAction = (action: string): string => {
@@ -51,6 +54,7 @@ const FeedbackBarComponent = ({
   detailedExplanation,
   onNextHand,
   autoAdvanceMs = 1500,
+  coachQuestion,
 }: FeedbackBarProps) => {
   // CRITICAL: Ref-based guards for idempotent advance
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -92,6 +96,8 @@ const FeedbackBarComponent = ({
   // Keyboard shortcut: Space/Enter to advance
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (['TEXTAREA', 'INPUT', 'BUTTON'].includes(target.tagName) || target.isContentEditable || target.closest('[data-coach-panel]'))) return;
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
         advance();
@@ -119,6 +125,9 @@ const FeedbackBarComponent = ({
       return !prev;
     });
   }, []);
+
+  const [coachOpen, setCoachOpen] = useState(false);
+  const handleToggleCoach = useCallback(() => setCoachOpen(prev => !prev), []);
 
   const title = isCorrect
     ? '✅ Correct'
@@ -224,6 +233,18 @@ const FeedbackBarComponent = ({
           </button>
         )}
       </div>
+
+      {/* AI coach */}
+      {coachQuestion && (
+        <button
+          onClick={handleToggleCoach}
+          className="flex items-center justify-center gap-1.5 py-1.5 text-[10px] uppercase tracking-wider font-semibold text-white/50 hover:text-white/70 transition-colors touch-manipulation"
+        >
+          <GraduationCap className="w-3 h-3" />
+          <span>{coachOpen ? 'Hide coach' : 'Ask the coach'}</span>
+        </button>
+      )}
+      {coachOpen && coachQuestion && <CoachPanel key={handId} initialQuestion={coachQuestion} />}
 
       {/* Expanded detailed explanation */}
       <AnimatePresence>

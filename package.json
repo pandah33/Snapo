@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint . --max-warnings 24",
+    "test": "node --test \"tests/unit/*.test.ts\"",
     "preview": "vite preview"
   },
   "dependencies": {
