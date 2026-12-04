@@ -47,104 +47,141 @@ export type Database = {
       game_hands: {
         Row: {
           answered_at: string | null
-          correct_action: string
+          board_cards: string[] | null
+          correct_action: Database["public"]["Enums"]["player_action"]
+          correct_sizing_bb: number | null
           created_at: string
           explanation: string | null
+          facing_action: Database["public"]["Enums"]["facing_action_type"]
+          facing_amount_bb: number | null
           hand_notation: string
           hero_position: string
           id: string
           is_admin_action: boolean | null
           is_correct: boolean | null
+          num_players: number | null
+          pot_bb: number | null
           session_id: string | null
           spot_type: string
           stack_bb: number
-          user_action: string | null
+          street: Database["public"]["Enums"]["poker_street"]
+          user_action: Database["public"]["Enums"]["player_action"] | null
           user_id: string
+          user_sizing_bb: number | null
           villain_position: string | null
         }
         Insert: {
           answered_at?: string | null
-          correct_action: string
+          board_cards?: string[] | null
+          correct_action: Database["public"]["Enums"]["player_action"]
+          correct_sizing_bb?: number | null
           created_at?: string
           explanation?: string | null
+          facing_action?: Database["public"]["Enums"]["facing_action_type"]
+          facing_amount_bb?: number | null
           hand_notation: string
           hero_position: string
           id?: string
           is_admin_action?: boolean | null
           is_correct?: boolean | null
+          num_players?: number | null
+          pot_bb?: number | null
           session_id?: string | null
           spot_type: string
           stack_bb: number
-          user_action?: string | null
+          street?: Database["public"]["Enums"]["poker_street"]
+          user_action?: Database["public"]["Enums"]["player_action"] | null
           user_id: string
+          user_sizing_bb?: number | null
           villain_position?: string | null
         }
         Update: {
           answered_at?: string | null
-          correct_action?: string
+          board_cards?: string[] | null
+          correct_action?: Database["public"]["Enums"]["player_action"]
+          correct_sizing_bb?: number | null
           created_at?: string
           explanation?: string | null
+          facing_action?: Database["public"]["Enums"]["facing_action_type"]
+          facing_amount_bb?: number | null
           hand_notation?: string
           hero_position?: string
           id?: string
           is_admin_action?: boolean | null
           is_correct?: boolean | null
+          num_players?: number | null
+          pot_bb?: number | null
           session_id?: string | null
           spot_type?: string
           stack_bb?: number
-          user_action?: string | null
+          street?: Database["public"]["Enums"]["poker_street"]
+          user_action?: Database["public"]["Enums"]["player_action"] | null
           user_id?: string
+          user_sizing_bb?: number | null
           villain_position?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "game_hands_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: false
-            referencedRelation: "sessions"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       profiles: {
         Row: {
-          best_streak: number | null
+          best_streak: number
           correct_streak: number
-          created_at: string | null
-          current_streak: number | null
-          hands_today: number | null
+          created_at: string
+          current_streak: number
+          hands_today: number
           id: string
+          last_completed_day: string | null
           last_hand_date: string | null
           last_session_date: string | null
+          postflop_hands_today: number
+          postflop_last_hand_date: string | null
           timezone: string
-          total_sessions: number | null
-          updated_at: string | null
+          total_sessions: number
+          updated_at: string
+          username: string | null
+          xp: number
+          xp_awarded_at: string | null
+          xp_awarded_today: boolean
         }
         Insert: {
-          best_streak?: number | null
+          best_streak?: number
           correct_streak?: number
-          created_at?: string | null
-          current_streak?: number | null
-          hands_today?: number | null
+          created_at?: string
+          current_streak?: number
+          hands_today?: number
           id: string
+          last_completed_day?: string | null
           last_hand_date?: string | null
           last_session_date?: string | null
+          postflop_hands_today?: number
+          postflop_last_hand_date?: string | null
           timezone?: string
-          total_sessions?: number | null
-          updated_at?: string | null
+          total_sessions?: number
+          updated_at?: string
+          username?: string | null
+          xp?: number
+          xp_awarded_at?: string | null
+          xp_awarded_today?: boolean
         }
         Update: {
-          best_streak?: number | null
+          best_streak?: number
           correct_streak?: number
-          created_at?: string | null
-          current_streak?: number | null
-          hands_today?: number | null
+          created_at?: string
+          current_streak?: number
+          hands_today?: number
           id?: string
+          last_completed_day?: string | null
           last_hand_date?: string | null
           last_session_date?: string | null
+          postflop_hands_today?: number
+          postflop_last_hand_date?: string | null
           timezone?: string
-          total_sessions?: number | null
-          updated_at?: string | null
+          total_sessions?: number
+          updated_at?: string
+          username?: string | null
+          xp?: number
+          xp_awarded_at?: string | null
+          xp_awarded_today?: boolean
         }
         Relationships: []
       }
@@ -203,15 +240,7 @@ export type Database = {
           session_date?: string | null
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "sessions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       user_roles: {
         Row: {
@@ -223,7 +252,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
-          role?: Database["public"]["Enums"]["app_role"]
+          role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Update: {
@@ -239,67 +268,87 @@ export type Database = {
       game_hands_secure: {
         Row: {
           answered_at: string | null
-          correct_action: string | null
+          board_cards: string[] | null
+          correct_action: Database["public"]["Enums"]["player_action"] | null
+          correct_sizing_bb: number | null
           created_at: string | null
           explanation: string | null
+          facing_action: Database["public"]["Enums"]["facing_action_type"] | null
+          facing_amount_bb: number | null
           hand_notation: string | null
           hero_position: string | null
           id: string | null
           is_correct: boolean | null
+          num_players: number | null
+          pot_bb: number | null
           session_id: string | null
           spot_type: string | null
           stack_bb: number | null
-          user_action: string | null
+          street: Database["public"]["Enums"]["poker_street"] | null
+          user_action: Database["public"]["Enums"]["player_action"] | null
           user_id: string | null
+          user_sizing_bb: number | null
           villain_position: string | null
         }
         Insert: {
           answered_at?: string | null
+          board_cards?: string[] | null
           correct_action?: never
+          correct_sizing_bb?: never
           created_at?: string | null
           explanation?: never
+          facing_action?: Database["public"]["Enums"]["facing_action_type"] | null
+          facing_amount_bb?: number | null
           hand_notation?: string | null
           hero_position?: string | null
           id?: string | null
           is_correct?: boolean | null
+          num_players?: number | null
+          pot_bb?: number | null
           session_id?: string | null
           spot_type?: string | null
           stack_bb?: number | null
-          user_action?: string | null
+          street?: Database["public"]["Enums"]["poker_street"] | null
+          user_action?: Database["public"]["Enums"]["player_action"] | null
           user_id?: string | null
+          user_sizing_bb?: number | null
           villain_position?: string | null
         }
         Update: {
           answered_at?: string | null
+          board_cards?: string[] | null
           correct_action?: never
+          correct_sizing_bb?: never
           created_at?: string | null
           explanation?: never
+          facing_action?: Database["public"]["Enums"]["facing_action_type"] | null
+          facing_amount_bb?: number | null
           hand_notation?: string | null
           hero_position?: string | null
           id?: string | null
           is_correct?: boolean | null
+          num_players?: number | null
+          pot_bb?: number | null
           session_id?: string | null
           spot_type?: string | null
           stack_bb?: number | null
-          user_action?: string | null
+          street?: Database["public"]["Enums"]["poker_street"] | null
+          user_action?: Database["public"]["Enums"]["player_action"] | null
           user_id?: string | null
+          user_sizing_bb?: number | null
           villain_position?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "game_hands_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: false
-            referencedRelation: "sessions"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
     }
     Functions: {
       admin_reset_daily_limit: { Args: never; Returns: Json }
       admin_reset_streak_and_progress: { Args: never; Returns: Json }
       check_daily_limit_reached: {
+        Args: { p_user_id: string }
+        Returns: boolean
+      }
+      check_postflop_daily_limit_reached: {
         Args: { p_user_id: string }
         Returns: boolean
       }
@@ -328,7 +377,19 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user"
+      app_role: "admin" | "user"
+      facing_action_type: "none" | "bet" | "raise" | "all_in"
+      player_action:
+        | "fold"
+        | "check"
+        | "call"
+        | "bet"
+        | "raise"
+        | "open"
+        | "shove"
+        | "3bet"
+        | "allin"
+      poker_street: "preflop" | "flop" | "turn" | "river"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -456,7 +517,20 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "moderator", "user"],
+      app_role: ["admin", "user"],
+      facing_action_type: ["none", "bet", "raise", "all_in"],
+      player_action: [
+        "fold",
+        "check",
+        "call",
+        "bet",
+        "raise",
+        "open",
+        "shove",
+        "3bet",
+        "allin",
+      ],
+      poker_street: ["preflop", "flop", "turn", "river"],
     },
   },
 } as const
