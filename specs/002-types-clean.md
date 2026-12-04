@@ -43,7 +43,10 @@ Type-check passes and runs in CI, so schema drift is caught before merge.
 - Corrected older drift: `correct_action` / `user_action` typed as `player_action` instead of `string`;
   6 `profiles` columns that are NOT NULL no longer typed `| null`; `user_roles.role` required on insert;
   `game_hands_secure.correct_sizing_bb` not writable (`never`), like the other masked answer columns;
-  `app_role` no longer lists `moderator`, which the migrations don't define and no code uses.
+  `app_role` no longer lists `moderator`, which the migrations don't define and no code uses;
+  removed 3 declared relationships (`game_hands`/`game_hands_secure` → `sessions`, `sessions` →
+  `profiles`) whose foreign keys the migrations never create (all real foreign keys point to
+  `auth.users`, which the generator doesn't list).
 
 ## Follow-ups
 - Add a CI step that regenerates types and fails on drift.

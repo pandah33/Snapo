@@ -120,15 +120,7 @@ export type Database = {
           user_sizing_bb?: number | null
           villain_position?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "game_hands_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: false
-            referencedRelation: "sessions"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       profiles: {
         Row: {
@@ -248,15 +240,7 @@ export type Database = {
           session_date?: string | null
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "sessions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       user_roles: {
         Row: {
@@ -354,15 +338,7 @@ export type Database = {
           user_sizing_bb?: number | null
           villain_position?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "game_hands_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: false
-            referencedRelation: "sessions"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
     }
     Functions: {
