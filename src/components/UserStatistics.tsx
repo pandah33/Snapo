@@ -29,16 +29,16 @@ export function UserStatistics() {
   const [stats, setStats] = useState<UserStatsResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadStatistics();
-  }, []);
-
-  const loadStatistics = async () => {
+  async function loadStatistics() {
     setLoading(true);
     const data = await getUserStatistics();
     setStats(data);
     setLoading(false);
-  };
+  }
+
+  useEffect(() => {
+    loadStatistics();
+  }, []);
 
   if (loading) {
     return (

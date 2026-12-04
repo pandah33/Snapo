@@ -1,12 +1,12 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { handleCorsPreflightRequest, createCorsResponse } from "../_shared/cors.ts";
 import { safeLog, safeLogError, LogEvent } from "../_shared/logger.ts";
 
 // Stricter rate limit for login: 20 requests/hour
 const RATE_LIMIT = { maxRequests: 20, windowMinutes: 60 };
 
-async function checkRateLimit(supabase: any, identifier: string, endpoint: string): Promise<{ allowed: boolean; remaining: number }> {
+async function checkRateLimit(supabase: SupabaseClient, identifier: string, endpoint: string): Promise<{ allowed: boolean; remaining: number }> {
   const { data, error } = await supabase.rpc('check_rate_limit', {
     p_identifier: identifier,
     p_endpoint: endpoint,
@@ -31,7 +31,7 @@ async function checkRateLimit(supabase: any, identifier: string, endpoint: strin
  * SECURITY: No PII is stored in auth_events table
  */
 async function logAuthEvent(
-  supabase: any,
+  supabase: SupabaseClient,
   eventType: string,
   identifier: string,
   success: boolean,
