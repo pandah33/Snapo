@@ -3,13 +3,15 @@
 import { runCoach, MAX_QUESTION_CHARS, type CallModel, type Chunk, type PendingHand, type RangeRow } from "./coach-core.ts";
 
 export const DAILY_QUESTIONS = 20;
-export const PENDING_LOOKBACK_HOURS = 24;
+/** Most recent unanswered hands checked for the lock (newest first). No time bound: an old
+ * unanswered hand stays locked, so waiting a day can't be used to get answers before submitting. */
+export const PENDING_LIMIT = 200;
 
 export interface CoachDeps {
   getUserId: (token: string) => Promise<string | null>;
   /** Returns true when the user may ask one more question. Must fail closed (false) on errors. */
   allowQuestion: (userId: string) => Promise<boolean>;
-  /** Preflop hands dealt in the last PENDING_LOOKBACK_HOURS and not answered yet; null on error. */
+  /** The PENDING_LIMIT most recent preflop hands not answered yet; null on error. */
   pendingHands: (userId: string) => Promise<PendingHand[] | null>;
   ranges: RangeRow[];
   chunks: Chunk[];
