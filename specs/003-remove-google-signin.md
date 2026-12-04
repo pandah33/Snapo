@@ -15,9 +15,9 @@ Users sign in with an email one-time code only. No Google button, no Google code
 
 ## Acceptance criteria
 - [ ] AC1 — Auth page shows only the email flow → verified by manual check in the PR
-- [ ] AC2 — No Google OAuth call remains in `src/` → verified by `grep -ri "provider: 'google'" src` returning nothing
+- [x] AC2 — No Google OAuth call remains in `src/` → verified by `grep -ri "provider: 'google'" src` returning nothing
 - [ ] AC3 — Email one-time code sign-in still works end to end → manual check on a local Supabase
-- [ ] AC4 — Terms and Privacy pages no longer mention Google sign-in, if they did
+- [x] AC4 — Terms and Privacy pages no longer mention Google sign-in, if they did
 
 ## Out of scope
 - Disabling the Google provider in the hosted Supabase dashboard (owner action, listed in the PR).
@@ -31,5 +31,7 @@ Users sign in with an email one-time code only. No Google button, no Google code
 - Code: removed the Google button, icon, handler and the "or" separator from `src/pages/Auth.tsx`.
   `AuthContext` had no Google-specific code.
 - AC2 check: `grep -ri "provider: 'google'" src` returns nothing.
+- AC4: Terms and Privacy never mentioned Google sign-in (Privacy only mentions authentication providers in general), so nothing to change.
 - AC1 and AC3 (on-screen check, email code end to end) need a running Supabase project: pending
-  owner check before merge.
+  owner check before merge. Also check that an email previously used with Google signs in to the
+  same account (same user id, streak and XP).

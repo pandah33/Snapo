@@ -50,7 +50,6 @@ Snapo is a poker training web app helping players improve preflop and postflop d
 - [x] Terms & Privacy pages
 
 ### Authentication
-- [x] ~~Google OAuth login~~ (removed in spec 003: email one-time code only)
 - [x] Email OTP passwordless login (6-digit code)
 - [x] Session management with JWT refresh
 - [x] Rate limiting on auth endpoints
