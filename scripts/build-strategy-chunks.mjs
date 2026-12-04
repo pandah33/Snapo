@@ -7,14 +7,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// SNAPO_RANGES_MINDSET.md is excluded: it is written as instructions to an AI assistant maintaining
+// the ranges (it asks to challenge the ranges file), which would conflict with the coach's rules.
 const DOCS = [
-  "SNAPO_RANGES_MINDSET.md", "SNAPO_PREFLOP_RANGES.md", "SNAPO_FACING_3BET.md", "SNAPO_FACING_4BET.md",
+  "SNAPO_PREFLOP_RANGES.md", "SNAPO_FACING_3BET.md", "SNAPO_FACING_4BET.md",
   "SNAPO_WHITE_PAPER.md", "POSTFLOP_BTN_VS_BB.md", "POSTFLOP_BB_VS_BTN.md", "POSTFLOP_DRILLS_REFERENCE.md",
 ];
 const MONEY = /€|\$|\bstakes?\b|buy-?ins?\b|bankroll|\brake\b|real money|cash out/i;
 const MAX = 1200;
 // Sections that are instructions to an AI assistant, not strategy content.
-const SKIP_SECTION = /system note|you are claude/i;
+const SKIP_SECTION = /system note|you are claude|mindset over memorization|how you must think/i;
+// Lines addressed to an AI assistant (they could override the coach's rules).
+const ASSISTANT_LINE = /you are claude|your job|never blindly defer|challenge the existing ranges|not gospel/i;
 
 export function chunkMarkdown(name, md) {
   const out = [];
@@ -29,7 +33,7 @@ export function chunkMarkdown(name, md) {
   for (const line of md.split("\n")) {
     const h = line.match(/^#{1,3}\s+(.*)$/);
     if (h) { flush(); title = h[1].replace(/[*`]/g, "").replace(/\s*\([^)]*(€|\$)[^)]*\)/g, "").trim(); if (MONEY.test(title)) title = "Notes"; continue; }
-    if (MONEY.test(line)) continue;
+    if (MONEY.test(line) || ASSISTANT_LINE.test(line)) continue;
     buf.push(line);
   }
   flush();

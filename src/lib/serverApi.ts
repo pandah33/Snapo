@@ -118,7 +118,12 @@ export async function checkAuthRateLimit(
 export async function askCoach(question: string): Promise<{ answer: string; sources: string[] } | { error: string }> {
   try {
     const { data, error } = await supabase.functions.invoke('coach-answer', { body: { question } });
-    if (error) return { error: 'The coach is unavailable right now.' };
+    if (error) {
+      // Non-2xx responses carry the server's message (e.g. the daily limit) in the response body.
+      const context = (error as { context?: Response }).context;
+      const body = context && typeof context.json === 'function' ? await context.json().catch(() => null) : null;
+      return { error: body?.error ? String(body.error) : 'The coach is unavailable right now.' };
+    }
     if (data?.error) return { error: String(data.error) };
     return { answer: String(data.answer ?? ''), sources: Array.isArray(data.sources) ? data.sources : [] };
   } catch {

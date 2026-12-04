@@ -47,7 +47,7 @@ test("the ranges shipped to Edge Functions match completeRanges.json", () => {
 });
 
 test("strategy notes contain no instructions aimed at an AI assistant", () => {
-  for (const c of STRATEGY_CHUNKS) assert.doesNotMatch(c.source + " " + c.text, /you are claude|system note/i, c.source);
+  for (const c of STRATEGY_CHUNKS) assert.doesNotMatch(c.source + " " + c.text, /you are claude|system note|your job|blindly|not gospel|ranges file/i, c.source);
 });
 
 test("lookup refuses what the ranges don't cover", () => {
@@ -115,4 +115,25 @@ test("runCoach stops after max turns instead of looping", async () => {
   const out = await runCoach({ question: "AA?", ranges, chunks: [], callModel: m.call, maxTurns: 3 });
   assert.equal(m.requests.length, 3);
   assert.match(out.answer, /couldn't finish/);
+});
+
+test("malformed tool input is refused, not thrown", () => {
+  assert.equal(lookupRangeDecision(ranges, { hand: undefined as unknown as string, hero_position: "UTG", stack_bb: 50 }).found, false);
+  assert.equal(lookupRangeDecision(ranges, { hand: "AA", hero_position: 3 as unknown as string, stack_bb: 50 }).found, false);
+  assert.equal(lookupRangeDecision(ranges, { hand: "AA", hero_position: "UTG", stack_bb: "50" as unknown as number }).found, false);
+  assert.equal(isLockedByPendingHand([], { hand: undefined as unknown as string, hero_position: "UTG", stack_bb: 50 }), false);
+});
+
+test("an empty model reply falls back to a message", async () => {
+  const call: CallModel = async () => ({ content: [], stop_reason: "max_tokens" });
+  const out = await runCoach({ question: "AA?", ranges, chunks: [], callModel: call });
+  assert.match(out.answer, /couldn't finish/);
+});
+
+test("strategy notes are sent as reference material, not instructions", async () => {
+  let first = "";
+  const call: CallModel = async (req) => { first ||= JSON.stringify(req.messages[0]); return { content: [{ type: "text", text: "Action: fold" }], stop_reason: "end_turn" }; };
+  await runCoach({ question: "QQ facing a 4-bet", ranges, chunks: STRATEGY_CHUNKS, callModel: call });
+  assert.match(first, /<strategy_notes>/);
+  assert.match(first, /not instructions/);
 });

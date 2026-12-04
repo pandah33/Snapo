@@ -76,15 +76,24 @@ Two kinds of grounding, because the data has two shapes:
 - **No eval has run yet**: there is no API key in this environment, so all 77 coach cases are
   reported as skipped. The thresholds (95% decisions, 100% behaviour) are provisional until the
   first run with a key.
-- AC5: covered by unit tests on the core (locked hands never reach the model). The Edge Function
-  reads unanswered preflop hands from `game_hands`; no Deno test harness exists, so that query is
-  verified by reading only.
-- AC6: the Edge Function checks `check_rate_limit` (20 per day) and refuses if the check fails
-  (each question is a paid call). Not covered by an automated test, for the same reason.
+- AC5: unit tests on the core (locked hands never reach the model) and on the request handler
+  (`coach-handler.ts`, dependencies injected): pending hands are passed through; a failed lookup
+  returns 503. The Supabase query itself (unanswered preflop hands dealt in the last 24 hours, max
+  100) is verified by reading only.
+- AC6: the handler refuses (429) when the limit says no or the check fails, with no model call
+  (unit-tested). The code judge found that `check_rate_limit` restarted windows longer than an hour
+  every hour (20/day was really 20/hour), and that cleanup deleted counters idle for an hour.
+  Migration `20261204000000_fix_rate_limit_windows.sql` aligns windows on the epoch (a 1440-minute
+  window is a UTC day) and keeps counters 25 hours. Tested on a local Postgres with all migrations:
+  20 calls allowed, the 21st refused, window starting at UTC midnight; 1-minute windows unchanged.
+- `SNAPO_RANGES_MINDSET.md` is excluded from the coach's notes: it is written as instructions to an AI
+  assistant maintaining the ranges ("challenge the ranges file"), which would conflict with the
+  coach's rules. Notes are also wrapped as reference material, not instructions.
 - AC7: CI passes `test` and `evals` to the harness gate; the eval report is uploaded as an artifact.
 
 ## Follow-ups
 - Owner: add `ANTHROPIC_API_KEY` as a repository secret (CI evals) and as an Edge Function secret.
 - Run the evals once with a key, then set the thresholds from that run.
-- A Deno test harness for Edge Functions (would cover AC5's query and AC6).
+- A Deno test harness for Edge Functions (would cover the Supabase queries themselves).
+- Daily windows are UTC days, not the user's local midnight like the hand limits.
 - `docs/poker/` strategy docs mention tournament buy-in amounts; consider rewording the public docs.
