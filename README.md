@@ -68,7 +68,7 @@ I'm a product person, not a full-time engineer. Snapo is built with AI agents in
 ## Roadmap
 
 - [ ] **AI coach with retrieval and evals.** Answer free-form questions ("AJo on the CO facing a 3-bet?") grounded in Snapo's own ranges, then measure answer accuracy against those ranges with an automated eval suite.
-- [ ] **Simpler sign-in.** Email one-time code only, with Google sign-in removed.
+- [x] **Simpler sign-in.** Email one-time code only.
 - [ ] **Public deployment.**
 - [ ] **Full CI gate.** Lint and type-check in CI (specs 001 and 002), then end-to-end tests.
 

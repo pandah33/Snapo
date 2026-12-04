@@ -43,7 +43,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | `src/pages/Home.tsx`, `Profile.tsx` | Mode selector, stats and streak |
 | `src/lib/serverApi.ts` | Client wrapper around Edge Functions |
 | `src/config/game.ts` | Game constants — keep in sync with Edge Functions |
-| `src/contexts/AuthContext.tsx` | Auth (email one-time code; Google sign-in to be removed, spec 003) |
+| `src/contexts/AuthContext.tsx`, `src/pages/Auth.tsx` | Auth (email one-time code only) |
 | `src/data/snapo_complete_ranges.csv` | Preflop ranges — the ground truth for answers |
 | `supabase/functions/` | Edge Functions: `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `auth-rate-limit`, `delete-account`, admin resets |
 | `supabase/migrations/` | Database schema |
