@@ -36,3 +36,9 @@ Users sign in with an email one-time code only. No Google button, no Google code
 - AC1 and AC3 (on-screen check, email code end to end) need a running Supabase project: pending
   owner check before merge. Also check that an email previously used with Google signs in to the
   same account (same user id, streak and XP).
+- Account linking matches the exact email only: a Gmail variant (dots, `+tag`) of the Google email
+  creates a new, empty account. Support note: use the exact email you used with Google.
+- Leftovers outside this spec: the Lovable preview redirect rewrite in `Auth.tsx`
+  (`getPublicRedirectOrigin`) and the unused `?mode=signup` in `Onboarding.tsx`; clean up later.
+- Code judge (opus, risk: high) found a pre-existing account pre-registration risk in the unused
+  `auth-rate-limit` Edge Function → spec 006.
