@@ -19,14 +19,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // Mock user and session for dev mode
 const MOCK_USER = {
   id: 'dev-user-id',
-  email: 'dev@test.com',
+  email: 'dev@example.com',
   aud: 'authenticated',
   role: 'authenticated',
   created_at: new Date().toISOString(),
 } as unknown as User;
 
 const MOCK_SESSION = {
-  access_token: 'dev-mock-token',
+  access_token: 'dev-mock-token', // public-hygiene: allow (local dev mock, not a credential)
   refresh_token: 'dev-mock-refresh',
   expires_in: 3600,
   token_type: 'bearer',
