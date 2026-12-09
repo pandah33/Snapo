@@ -1,7 +1,7 @@
 /**
  * Complete Poker Ranges Data
- * Generated from snapo_complete_ranges.csv
- * Total: 2535 training spots
+ * Source of truth for preflop ranges: completeRanges.json (4,225 spots, audited by scripts/audit-ranges.py).
+ * Explanations are generated from the graded actions: node scripts/ranges/build.ts
  */
 
 import rangesData from './completeRanges.json';

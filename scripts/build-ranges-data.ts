@@ -21,7 +21,7 @@ const minifiedJson = JSON.stringify(JSON.parse(jsonData));
 
 // Create the TypeScript file content
 const tsContent = `// Complete Poker Ranges Data for Edge Functions
-// Total: 2535 training spots
+// Total: ${JSON.parse(jsonData).length} training spots
 // AUTO-GENERATED FILE - Do not edit manually
 // Run: npx tsx scripts/build-ranges-data.ts to regenerate
 

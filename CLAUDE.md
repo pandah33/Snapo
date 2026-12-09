@@ -23,6 +23,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | Type-check | `npx tsc --noEmit -p tsconfig.app.json` | yes |
 | Unit tests | `npm test` (Node's built-in runner, TypeScript run directly) | yes |
 | Evals | `node <harness>/scripts/run-evals.mjs evals` (coach suites need `ANTHROPIC_API_KEY`) | yes |
+| Rebuild ranges explanations | `node scripts/ranges/build.ts` | — |
 | Rebuild coach data | `node scripts/build-strategy-chunks.mjs` · `node scripts/build-coach-evals.mjs` | — |
 | Public check | `node <harness>/scripts/check-public.mjs --all` | yes |
 | DB regression guards | `node tests/regression-guards.js` (needs a `.env` pointing to a Supabase project) | no |
@@ -47,7 +48,7 @@ Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 | `src/lib/serverApi.ts` | Client wrapper around Edge Functions |
 | `src/config/game.ts` | Game constants — keep in sync with Edge Functions |
 | `src/contexts/AuthContext.tsx`, `src/pages/Auth.tsx` | Auth (email one-time code only) |
-| `src/data/completeRanges.json` | Preflop ranges used for grading and by the coach (audited by `scripts/audit-ranges.py`; copied into `supabase/functions/_shared/ranges-data.ts`). `snapo_complete_ranges.csv` is a stale export, see spec 007 |
+| `src/data/completeRanges.json` | Preflop ranges used for grading and by the coach (audited by `scripts/audit-ranges.py`; copied into `supabase/functions/_shared/ranges-data.ts`). Explanations are generated from the actions: `node scripts/ranges/build.ts` |
 | `supabase/functions/_shared/coach-core.ts`, `coach-handler.ts` | AI coach: exact range lookup tool, strategy retrieval, model loop; request handling (testable) |
 | `supabase/functions/` | Edge Functions: `coach-answer`, `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `delete-account`, admin resets |
 | `supabase/migrations/` | Database schema |

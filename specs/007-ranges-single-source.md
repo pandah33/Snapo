@@ -1,7 +1,7 @@
 ---
 id: 007
 title: One source of truth for preflop ranges; fix 124 stale explanations
-status: draft
+status: approved   # scope widened 2026-12-09 under the owner's standing delegation (see "Scope change")
 risk: normal
 owner: Yann
 branch: fix/ranges-single-source
@@ -41,6 +41,23 @@ catches drift.
 ## Risks / trade-offs
 - Explanations are rewritten by rule from the ranges doc; a sample is reviewed by the owner.
 
-## Question for the owner (with a default)
-1. Delete the CSV, or keep it as a generated export? **Default: delete** (nothing reads it;
-   two copies caused this bug).
+## Scope change (2026-12-09, decided under the owner's standing delegation)
+The audit showed the problem is wider than 124 spots: short explanations are written per category from
+old ranges, and 189 claims in the `detailed_explanation.variations` texts contradict the graded action
+at the seat they name (e.g. "From HJ/CO, A9s becomes an open" while A9s is a fold from HJ).
+AC1 therefore covers **all 4,225 short explanations and the boundary/variations of the 781 detailed
+explanations**, generated from the graded actions. The hand-written `decision` texts are kept: none
+states an action that contradicts the grade (checked by script). The CSV is deleted (default answer).
+
+## Build notes
+- `scripts/ranges/explain.ts` writes every text from the actions; `parseRange()` reads the range back so
+  `tests/unit/ranges.test.ts` proves, for every spot, that the stated range equals the graded range.
+- Notation: "AJs+" = that hand and every stronger one with the same high card in the category;
+  "A2s–A5s" = inclusive run; connectors and gappers run by gap ("54s+").
+- `node scripts/ranges/build.ts` regenerates the JSON texts and `ranges-data.ts` (header now shows the
+  real total) and refuses to run if an action would change. `scripts/sync-ranges-data.ts` read the
+  deleted CSV and is removed.
+- AC4: the checks run in `npm test` (CI). The Python audit runs when `python3` is available (it is on
+  GitHub's Ubuntu runners) and is skipped, not passed, otherwise. The audit covers 50bb open/defend;
+  15bb shove ranges have no documented rules to audit against.
+- Hands already dealt and stored in `game_hands` keep their old text; new hands get the new text.

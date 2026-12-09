@@ -32,7 +32,7 @@ Most poker study tools are built for grinders: dense solver outputs, hour-long s
 
 ## Data & ranges
 
-- `src/data/snapo_complete_ranges.csv`: about 4,200 preflop decisions (hand × position × spot × stack).
+- `src/data/completeRanges.json`: about 4,200 preflop decisions (hand × position × spot × stack), the single source for grading, explanations and the coach.
 - `scripts/audit-ranges.py` and `scripts/fix-ranges.py`: consistency checks on the ranges (no holes, no contradictions between positions).
 - `docs/poker/`: the strategy behind the data (white paper, ranges mindset, 3-bet and 4-bet guides, postflop references).
 
