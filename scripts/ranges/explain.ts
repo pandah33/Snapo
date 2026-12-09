@@ -32,8 +32,8 @@ export const CATEGORY: Record<string, string> = {
   OFFSUIT_CONNECTOR: "offsuit connectors",
   SUITED_GAPPER: "suited gappers",
   OFFSUIT_GAPPER: "offsuit gappers",
-  SUITED_TRASH: "other suited hands",
-  OFFSUIT_TRASH: "other offsuit hands",
+  SUITED_TRASH: "weak suited hands",
+  OFFSUIT_TRASH: "weak offsuit hands",
 };
 
 const VERB: Record<string, string> = { open: "open", fold: "fold", call: "call", "3bet": "3-bet", shove: "shove" };
@@ -51,9 +51,10 @@ function grouper(universe: string[]): (h: string) => string {
 }
 
 /**
- * Compact notation for a set of hands inside one category ("universe").
- * Pairs: "77+", "22–55". Others, per high card: "ATs+" (this kicker and every higher one in the
- * category), "A2s–A5s" (an inclusive run), or a single hand. Runs are contiguous within the universe.
+ * Compact notation for a set of hands inside one category ("universe"), in standard poker notation:
+ * "77+" (77 up to AA), "ATs+" (ATs up to AKs), "A2s–A5s" (same high card, kicker run), "54s–87s"
+ * (connectors or gappers with the same gap), or a single hand. "+" is only written when the run really
+ * reaches the top (AA, or the kicker just below the high card); otherwise the run is spelled out.
  */
 export function formatRange(hands: string[], universe: string[]): string {
   const inSet = new Set(hands);
@@ -63,26 +64,23 @@ export function formatRange(hands: string[], universe: string[]): string {
     const key = keyOf(h);
     groups.set(key, [...(groups.get(key) ?? []), h]);
   }
+  const reachesTop = (h: string) => (h[0] === h[1] ? h === "AA" : rank(h[1]) === rank(h[0]) - 1);
   const parts: string[] = [];
-  for (const members of groups.values()) {
-    // members are strongest first; walk them and cut runs of selected hands
+  for (const [key, members] of groups) {
     let run: string[] = [];
-    const flush = (atTop: boolean) => {
+    const flush = () => {
       if (!run.length) return;
       const strongest = run[0], weakest = run[run.length - 1];
       if (run.length === 1) parts.push(strongest);
-      else if (atTop) parts.push(`${weakest}+`);
+      else if (!key.startsWith("gap") && reachesTop(strongest)) parts.push(`${weakest}+`);
       else parts.push(`${weakest}–${strongest}`);
       run = [];
     };
-    let runStartsAtTop = false;
-    members.forEach((h, i) => {
-      if (inSet.has(h)) {
-        if (!run.length) runStartsAtTop = i === 0;
-        run.push(h);
-      } else flush(runStartsAtTop);
-    });
-    flush(runStartsAtTop);
+    for (const h of members) {
+      if (inSet.has(h)) run.push(h);
+      else flush();
+    }
+    flush();
   }
   return parts.join(", ");
 }

@@ -10,7 +10,9 @@ export function renderRangesData(spots: Spot[], template: string): string {
   const start = template.indexOf("const RANGES_DATA_JSON = `");
   const end = template.indexOf("`;", start);
   if (start < 0 || end < 0) throw new Error("ranges-data.ts layout changed");
-  const head = template.slice(0, start).replace(/\/\/ Total: \d[\d,]* training spots/, `// Total: ${spots.length} training spots`);
+  const head = template.slice(0, start)
+    .replace(/\/\/ Total: \d[\d,]* training spots/, `// Total: ${spots.length} training spots`)
+    .replace(/\/\/ Run: .* to regenerate/, "// Run: node scripts/ranges/build.ts to regenerate");
   return `${head}const RANGES_DATA_JSON = \`${JSON.stringify(spots).replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${")}${template.slice(end)}`;
 }
 

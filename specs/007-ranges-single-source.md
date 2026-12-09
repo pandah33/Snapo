@@ -27,13 +27,13 @@ One source of truth (the JSON), explanations that agree with the graded action, 
 catches drift.
 
 ## Acceptance criteria
-- [ ] AC1 — The 124 explanations agree with their action and with `SNAPO_PREFLOP_RANGES.md`
+- [x] AC1 — The 124 explanations agree with their action and with `SNAPO_PREFLOP_RANGES.md`
       → a check script reports 0 contradictions (explanation's stated range vs action)
-- [ ] AC2 — `snapo_complete_ranges.csv` is either deleted or regenerated from the JSON by the
+- [x] AC2 — `snapo_complete_ranges.csv` is either deleted or regenerated from the JSON by the
       build script (owner picks, see question); no doc calls it the ground truth
-- [ ] AC3 — `ranges-data.ts` is regenerated from the JSON; its header shows the real total
-- [ ] AC4 — CI runs `scripts/audit-ranges.py` and a JSON ↔ `ranges-data.ts` consistency check
-- [ ] AC5 — No action changes: the diff of `correct_action` values is empty
+- [x] AC3 — `ranges-data.ts` is regenerated from the JSON; its header shows the real total
+- [x] AC4 — CI runs `scripts/audit-ranges.py` and a JSON ↔ `ranges-data.ts` consistency check
+- [x] AC5 — No action changes: the diff of `correct_action` values is empty
 
 ## Out of scope
 - Changing any range. `detailed_explanation` texts (781 spots), unless they contradict the action.
@@ -61,3 +61,14 @@ states an action that contradicts the grade (checked by script). The CSV is dele
   GitHub's Ubuntu runners) and is skipped, not passed, otherwise. The audit covers 50bb open/defend;
   15bb shove ranges have no documented rules to audit against.
 - Hands already dealt and stored in `game_hands` keep their old text; new hands get the new text.
+
+### Judge round 1 (opus) → fixes
+- Read-back test was not independent of the generator: added an oracle in the test that expands standard
+  poker notation over all hands without importing explain.ts, checks every named hand's action in that
+  situation and that no defended/opened hand is missing; plus golden strings. Mutations of hand order,
+  hero/villain, verbs, "fold the rest" and "+" now fail.
+- "+" only when the run really reaches the top (AA, or the kicker just below the high card); connector and
+  gapper runs are spelled out ("98s–T9s"), so "+" never implies JTs when JTs differs.
+- Trash categories renamed "weak suited/offsuit hands". `scripts/build-ranges-data.ts` removed: one
+  generator, named in the `ranges-data.ts` header. Spec 005 now points to the JSON. 31 tests.
+- Out of scope, for the owner: BB vs SB at 50bb 3-bets 98s/T9s but calls JTs — a range quirk to review.

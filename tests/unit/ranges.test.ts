@@ -61,6 +61,60 @@ test("AC1: detailed variations match the same hand's action at the other seats",
   }
 });
 
+// ---- Independent oracle: standard poker notation, written without explain.ts ----
+const R = "AKQJT98765432";
+const rv = (c: string) => 14 - R.indexOf(c);
+const VERB_ORACLE: Record<string, string> = { open: "open", fold: "fold", call: "call", "3-bet": "3bet", shove: "shove" };
+
+/** Expands one token: "77+", "22–55", "ATs+", "A2s–A5s", "54s–87s" (same gap), or a single hand. */
+function expand(token: string): string[] {
+  const sfx = token.length > 2 && /[so]/.test(token[2]) ? token[2] : "";
+  if (token.endsWith("+")) {
+    const h = token.slice(0, -1);
+    if (h[0] === h[1]) return [...R].filter((c) => rv(c) >= rv(h[0])).map((c) => c + c);
+    return [...R].filter((c) => rv(c) >= rv(h[1]) && rv(c) < rv(h[0])).map((c) => h[0] + c + sfx);
+  }
+  if (token.includes("–")) {
+    const [lo, hi] = token.split("–");
+    if (lo[0] === lo[1]) return [...R].filter((c) => rv(c) >= rv(lo[0]) && rv(c) <= rv(hi[0])).map((c) => c + c);
+    if (lo[0] === hi[0]) return [...R].filter((c) => rv(c) >= rv(lo[1]) && rv(c) <= rv(hi[1])).map((c) => lo[0] + c + sfx);
+    const g = rv(lo[0]) - rv(lo[1]);
+    return [...R].filter((c) => rv(c) >= rv(lo[0]) && rv(c) <= rv(hi[0])).map((c) => c + R[R.indexOf(c) + g] + sfx);
+  }
+  return [token];
+}
+
+test("oracle: every hand named in an explanation has that action in that situation, and none is missing", () => {
+  const actionAt = new Map(spots.map((s) => [`${s.spot_type}|${s.hero_position}|${s.villain_position}|${s.stack_bb}|${s.hand_notation}`, s.correct_action]));
+  for (const s of spots) {
+    const sit = `${s.spot_type}|${s.hero_position}|${s.villain_position}|${s.stack_bb}`;
+    const head = s.spot_type === "DEFEND_VS_OPEN" ? `${s.hero_position} vs ${s.villain_position} open at ${s.stack_bb}bb: ` : `${s.hero_position} at ${s.stack_bb}bb: `;
+    assert.ok(s.explanation.startsWith(head), `${s.id}: situation`);
+    const m = s.explanation.match(/here: (.*?)(; fold the rest)?\.$/);
+    const listed = new Set<string>();
+    if (m) for (const part of m[1].split("; ")) {
+      const verb = part.slice(0, part.indexOf(" "));
+      const action = VERB_ORACLE[verb];
+      assert.ok(action, `${s.id}: verb ${verb}`);
+      for (const tok of part.slice(verb.length + 1).split(", ")) for (const h of expand(tok)) {
+        assert.equal(actionAt.get(`${sit}|${h}`), action, `${s.explanation} → ${h}`);
+        listed.add(h);
+      }
+    }
+    const peers = spots.filter((x) => x.card_type === s.card_type && `${x.spot_type}|${x.hero_position}|${x.villain_position}|${x.stack_bb}` === sit);
+    for (const p of peers) if (p.correct_action !== "fold") assert.ok(listed.has(p.hand_notation), `${s.explanation} misses ${p.hand_notation}`);
+    if (m && peers.some((p) => p.correct_action === "fold")) assert.ok(m[2], `${s.explanation}: says "fold the rest"`);
+  }
+});
+
+test("golden explanations", () => {
+  const find = (h: string, st: string, hero: string, v = "", bb = 50) => spots.find((s) => s.hand_notation === h && s.spot_type === st && s.hero_position === hero && s.villain_position === v && s.stack_bb === bb)!.explanation;
+  assert.equal(find("A5s", "OPEN", "UTG"), "UTG at 50bb: open. Suited aces here: open AJs+, A2s–A5s; fold the rest.");
+  assert.equal(find("88", "SHOVE", "UTG", "", 15), "UTG at 15bb: shove. Pocket pairs here: shove 88+; fold the rest.");
+  assert.equal(find("AJo", "OPEN", "UTG"), "UTG at 50bb: fold. Offsuit aces here: open AQo+; fold the rest.");
+  assert.match(find("72o", "OPEN", "BTN"), /^BTN at 50bb: fold\. No weak offsuit hands open here\.$/);
+});
+
 test("AC5: regenerating is stable and never changes an action", () => {
   const again = regenerate(spots);
   assert.deepEqual(again, spots, "committed JSON is up to date (run node scripts/ranges/build.ts)");
