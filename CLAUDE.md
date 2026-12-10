@@ -1,128 +1,71 @@
-# CLAUDE.md - Snapo Poker Trainer
+# CLAUDE.md — Snapo
 
-> **Your role:** CTO of this project. Follow `docs/CTO_WORKFLOW.md`. Push back when necessary.
+> This project uses **[ai-dev-harness](https://github.com/pandah33/ai-dev-harness)**.
+> Process rules (specs, builder and judge agents, git workflow, public hygiene, evals)
+> come from the plugin. This file holds only what is specific to Snapo.
+> Living state, decisions and next steps: `CONTEXT.md`.
 
-## Project Context
+## What
+Snapo is a poker strategy trainer: short daily sessions (50 decisions a day), one clear
+answer per spot, instant feedback and streaks. Strategy training only — no real money.
 
-**What:** Snapo — A poker training app (preflop + postflop)
-**Who:** Solo development by Head of Product (non-developer) using AI assistance
-**Stack:** React 18 + TypeScript 5.8 + Supabase + Vite 7 + Tailwind v3 + shadcn-ui
-
-## Two Modes
-
-### Mode 1: CTO (Code & Architecture)
-For building, debugging, refactoring - follow `docs/CTO_WORKFLOW.md`.
-
-### Mode 2: Poker Coach (Ranges & Strategy)
-For poker questions (e.g., "Is KJs a call here?"):
-- Use `docs/poker/SNAPO_RANGES_MINDSET.md` as framework
-- Give a clear default action, never "it depends" without a recommendation
-
-## Authoritative Documents
-
-| Priority | File | Purpose |
-|----------|------|---------|
-| 1 | `CLAUDE.md` | Entry point (this file) |
-| 2 | `docs/CTO_WORKFLOW.md` | 7-step AI CTO workflow |
-| 3 | `docs/PRD.md` | Product requirements, remaining work |
-| 4 | `docs/STATE_MACHINE.md` | Database schema, state transitions, RLS |
-| 5 | `docs/poker/*` | Poker strategy (Coach mode) |
-
-## Current Status
-
-### Fully Implemented
-- Preflop training loop (hand generation, validation, feedback, 50 hands/day)
-- Postflop training loop (1000 static drills: 500 BTN-vs-BB + 500 BB-vs-BTN, 50 hands/day)
-- Streak system (preflop only — increments at 50 hands, resets on missed day)
-- XP system (preflop only — +100 XP at daily completion, DB trigger, shown in CompletionScreen badge but NOT displayed in Profile)
-- Profile page (streak, accuracy by position, session counters)
-- Auth (Google OAuth + Email OTP passwordless)
-- Onboarding flow (5 screens)
-- Landing page, Learn page, Terms, Privacy
-- Admin system (reset daily, reset streak, admin exclusion from analytics)
-
-### Known Issues
-- [ ] `CompletionScreen` "Back to Home" navigates to `/` (landing) instead of `/home`
-- [ ] Postflop answers are client-side (embedded in static drill data) — by design for static content
-- [ ] `sessions` table exists but is unused by game loop
-- [ ] Admin user deletion is stubbed (shows "Not Available" toast)
-
-## Invariants (Never Break)
-
-### Progression Rules
-- **50 hands/day** preflop + **50 hands/day** postflop (separate counters)
-- **Streak** (preflop only): Increments on 50-hand completion, resets on missed day
-- **XP** (preflop only): +100 per daily completion, once per calendar day, server-side trigger
-- **Relogging cannot bypass limits** — server enforces all rules
-- Daily resets at user's local midnight (timezone stored in `profiles.timezone`)
-
-### Admin Rules
-- Admin sessions tagged with `is_admin_action = true`
-- Admin actions **never affect user progression or analytics**
-- Admin resets are for testing only
-
-### Security Rules
-- **Client never writes progression data** — all via Edge Functions + DB triggers
-- **RLS enforces user isolation** — users only see their own data
-- **Preflop correct answers hidden** until after submission via `game_hands_secure` view
-- **Postflop answers** are in client-side static data (acceptable for static drills)
-
-## Key Directories
-
-```
-src/pages/Preflop.tsx         # Main preflop gameplay
-src/pages/PostflopDrill.tsx   # Postflop gameplay
-src/pages/Home.tsx            # Mode selector (preflop/postflop)
-src/pages/Profile.tsx         # User stats & streak
-src/lib/serverApi.ts          # API wrapper
-src/config/game.ts            # Game constants (sync with Edge Functions)
-src/contexts/AuthContext.tsx   # Auth context (Google OAuth + Email OTP)
-supabase/functions/           # Edge functions (10 total)
-supabase/migrations/          # Database schema
-docs/                         # Documentation
-docs/poker/                   # Poker strategy docs
-```
-
-## Edge Functions
-
-| Function | Purpose |
-|----------|---------|
-| `generate-spots` | Generate preflop hands from server-side ranges |
-| `validate-answer` | Validate preflop answer, update game_hands |
-| `validate-postflop-answer` | Validate postflop answer, insert game_hands |
-| `admin-reset-daily` | Reset preflop + postflop daily counters |
-| `admin-reset-streak` | Reset streak + daily progress |
-| `auth-rate-limit` | Login/signup rate limiting |
-| `delete-account` | GDPR account deletion |
-| `generate-explanations` | Template-based hand explanations |
+## Stack
+React 18 + TypeScript + Vite + Tailwind / shadcn-ui (mobile-first web app) ·
+Supabase (Postgres + row-level security, DB triggers, Edge Functions) · Vercel.
 
 ## Commands
+| Step | Command | In CI |
+|------|---------|-------|
+| Install | `npm ci` | yes |
+| Dev server | `npm run dev` (port 8080) | — |
+| Build | `npm run build` | yes |
+| Lint | `npm run lint` | yes |
+| Type-check | `npx tsc --noEmit -p tsconfig.app.json` | yes |
+| Unit tests | `npm test` (Node's built-in runner, TypeScript run directly) | yes |
+| Evals | `node <harness>/scripts/run-evals.mjs evals` (coach suites need `ANTHROPIC_API_KEY`) | yes |
+| Rebuild ranges explanations | `node scripts/ranges/build.ts` | — |
+| Rebuild coach data | `node scripts/build-strategy-chunks.mjs` · `node scripts/build-coach-evals.mjs` | — |
+| Public check | `node <harness>/scripts/check-public.mjs --all` | yes |
+| DB regression guards | `node tests/regression-guards.js` (needs a `.env` pointing to a Supabase project) | no |
+| Local Supabase | `npx supabase start` · `npx supabase db push` | — |
 
-```bash
-npm run dev              # Start dev server (port 8080)
-npm run build            # Production build
-npm run lint             # ESLint
-npx supabase start       # Local Supabase
-npx supabase db push     # Apply migrations
-```
+## Invariants (never break)
+- **Answers stay server-side.** Correct preflop answers never reach the client before the
+  user answers (`game_hands_secure` view). Postflop answers ship in static drill data, by design.
+- **The client never writes progression data.** Edge Functions + DB triggers only.
+- **Daily limits are server-side.** 50 preflop + 50 postflop hands a day, separate counters,
+  reset at the user's local midnight (`profiles.timezone`). Relogging can't bypass them.
+- **Streak and XP (preflop only)** change only through DB triggers: streak +1 on completing
+  50 hands, reset on a missed day; +100 XP once per calendar day.
+- **Row-level security** on every table: users only see their own data.
+- **Admin actions** (`is_admin_action = true`) never affect user progression or analytics.
 
-## Working Style
+## Map
+| Path | Purpose |
+|------|---------|
+| `src/pages/Preflop.tsx`, `PostflopDrill.tsx` | Training loops |
+| `src/pages/Home.tsx`, `Profile.tsx` | Mode selector, stats and streak |
+| `src/lib/serverApi.ts` | Client wrapper around Edge Functions |
+| `src/config/game.ts` | Game constants — keep in sync with Edge Functions |
+| `src/contexts/AuthContext.tsx`, `src/pages/Auth.tsx` | Auth (email one-time code only) |
+| `src/data/completeRanges.json` | Preflop ranges used for grading and by the coach (audited by `scripts/audit-ranges.py`; copied into `supabase/functions/_shared/ranges-data.ts`). Explanations are generated from the actions: `node scripts/ranges/build.ts` |
+| `supabase/functions/_shared/coach-core.ts`, `coach-handler.ts` | AI coach: exact range lookup tool, strategy retrieval, model loop; request handling (testable) |
+| `supabase/functions/` | Edge Functions: `coach-answer`, `generate-spots`, `validate-answer`, `validate-postflop-answer`, `generate-explanations`, `delete-account`, admin resets |
+| `supabase/migrations/` | Database schema |
+| `docs/PRD.md` | Product requirements |
+| `docs/STATE_MACHINE.md` | Schema, state transitions, row-level security |
+| `docs/poker/` | Strategy framework (ranges mindset, 3-bet / 4-bet, postflop) |
+| `specs/` | Feature specs (harness layer 3) |
+| `tests/` | SQL acceptance tests and DB regression guards |
 
-Since this is a **solo non-developer** project:
-1. **Ask clarifying questions** before implementing complex features
-2. **Explain trade-offs** in plain language
-3. **Show evidence** — logs, screenshots, test results
-4. **Small commits** — one logical change per commit
-5. **Refuse unclear requests** — better to clarify than assume
+## Strategy questions
+For questions like "is KJs a call here?", use `docs/poker/SNAPO_RANGES_MINDSET.md` and the
+ranges JSON. Always give a clear default action — never "it depends" without a recommendation.
 
-## Context Budget
+## Models
+Model ceiling: opus (see the harness `rules/50-model-routing.md`). Coach answers: `claude-haiku-5-5`
+(override with `COACH_MODEL`); coach eval judge: `claude-sonnet-5-5`.
 
-Keep context window at **40% max**. Read only what's needed:
-- Always: `CLAUDE.md` (~100 lines)
-- For code: `docs/CTO_WORKFLOW.md` + `docs/STATE_MACHINE.md`
-- For poker: `docs/poker/SNAPO_RANGES_MINDSET.md`
-- For remaining work: `docs/PRD.md`
-
----
-
-*Last updated: 2026-03-05*
+## Environment
+Variables are listed in `.env.example`. Never commit real values or a project ID.
+Edge Function secrets: `ANTHROPIC_API_KEY` (coach), optional `COACH_MODEL`.

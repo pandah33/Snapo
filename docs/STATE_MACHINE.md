@@ -46,7 +46,7 @@
 
 ### 1.8 `auth_events`
 - **Purpose**: Authentication event logging.
-- **Written by**: `auth-rate-limit` Edge Function
+- **Written by**: nothing since spec 006 (the `auth-rate-limit` Edge Function was removed); kept for history
 - **Source of truth**: YES — Audit log
 
 ---
@@ -205,7 +205,6 @@ Same as `game_hands` but hides `correct_action`, `correct_sizing_bb`, `explanati
 | `validate-postflop-answer` | POST | Validate postflop answer, insert game_hands record |
 | `admin-reset-daily` | POST | Reset preflop + postflop daily counters (admin only) |
 | `admin-reset-streak` | POST | Reset streak + daily progress (admin only) |
-| `auth-rate-limit` | POST | Login/signup rate limiting |
 | `delete-account` | POST | GDPR account deletion |
 | `generate-explanations` | POST | Template-based hand explanations |
 

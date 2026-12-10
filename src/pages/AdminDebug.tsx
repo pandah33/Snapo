@@ -26,6 +26,18 @@ interface DebugInfo {
   error: string | null;
 }
 
+const StatusIcon = ({ status }: { status: boolean | null }) => {
+  if (status === null) return <AlertCircle className="w-5 h-5 text-gray-400" />;
+  if (status) return <CheckCircle className="w-5 h-5 text-green-500" />;
+  return <XCircle className="w-5 h-5 text-red-500" />;
+};
+
+const StatusText = ({ status }: { status: boolean | null }) => {
+  if (status === null) return <span className="text-gray-400">Unknown</span>;
+  if (status) return <span className="text-green-500">✓ Pass</span>;
+  return <span className="text-red-500">✗ Fail</span>;
+};
+
 const AdminDebug = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
@@ -41,15 +53,7 @@ const AdminDebug = () => {
   });
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!authLoading && user) {
-      runDiagnostics();
-    } else if (!authLoading && !user) {
-      navigate('/auth', { replace: true });
-    }
-  }, [user, authLoading, navigate]);
-
-  const runDiagnostics = async () => {
+  async function runDiagnostics() {
     if (!user) return;
 
     setLoading(true);
@@ -124,19 +128,15 @@ const AdminDebug = () => {
 
     setDebug(results);
     setLoading(false);
-  };
+  }
 
-  const StatusIcon = ({ status }: { status: boolean | null }) => {
-    if (status === null) return <AlertCircle className="w-5 h-5 text-gray-400" />;
-    if (status) return <CheckCircle className="w-5 h-5 text-green-500" />;
-    return <XCircle className="w-5 h-5 text-red-500" />;
-  };
-
-  const StatusText = ({ status }: { status: boolean | null }) => {
-    if (status === null) return <span className="text-gray-400">Unknown</span>;
-    if (status) return <span className="text-green-500">✓ Pass</span>;
-    return <span className="text-red-500">✗ Fail</span>;
-  };
+  useEffect(() => {
+    if (!authLoading && user) {
+      runDiagnostics();
+    } else if (!authLoading && !user) {
+      navigate('/auth', { replace: true });
+    }
+  }, [user, authLoading, navigate]);
 
   if (authLoading || loading) {
     return (
